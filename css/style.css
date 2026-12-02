@@ -4343,3 +4343,14 @@ main:focus { outline: none; }
   .intro-actions, .intro-photo { margin-top: 2rem; }
   .intro-availability { margin-top: 1.25rem; }
 }
+
+/* Handy-Menü: auf niedrigen Bildschirmen (iPhone mit Browserleisten) wurde
+   der zentrierte Inhalt oben abgeschnitten. Jetzt scrollt das Menü und
+   zentriert nur, solange alles passt; auf kleinen Höhen etwas kompakter. */
+#menu { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#menu .menu-card { min-height: 100%; height: auto; justify-content: safe center; }
+@media (max-height: 720px) {
+  #menu .menu-card { padding-top: calc(env(safe-area-inset-top) + 4.25rem); gap: .2rem; }
+  #menu .menu-link { padding-top: .3rem !important; padding-bottom: .3rem !important; font-size: 1.05rem !important; }
+  #menu .menu-card .my-2\.5 { margin-top: .4rem; margin-bottom: .4rem; }
+}
