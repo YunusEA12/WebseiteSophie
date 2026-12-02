@@ -4354,3 +4354,93 @@ main:focus { outline: none; }
   #menu .menu-link { padding-top: .3rem !important; padding-bottom: .3rem !important; font-size: 1.05rem !important; }
   #menu .menu-card .my-2\.5 { margin-top: .4rem; margin-bottom: .4rem; }
 }
+
+
+/* ==========================================================================
+   MEHR BEWEGUNG, DIE AUFMERKSAMKEIT HOLT
+   Nur transform und opacity, sanft, nichts blinkt (WCAG 2.3.1). Wer am Gerät
+   "Bewegung reduzieren" eingestellt hat, sieht alles ruhig (siehe unten).
+   ========================================================================== */
+
+/* 1. Einstieg baut sich nacheinander auf, nachdem die Ladeblume weg ist */
+@keyframes introIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes introPhotoIn {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) rotate(-4deg) scale(.92); }
+  to   { opacity: 1; transform: rotate(3deg); }
+}
+.js .intro-eyebrow,
+.js .intro-brand,
+.js .intro-title,
+.js .intro-text,
+.js .intro-actions,
+.js .intro-availability { animation: introIn .9s var(--ease-out) both; animation-delay: calc(var(--intro-base, .85s) + var(--d, 0s)); }
+.js .intro-brand { --d: .08s; }
+.js .intro-title { --d: .22s; }
+.js .intro-text { --d: .34s; }
+.js .intro-actions { --d: .46s; }
+.js .intro-availability { --d: .58s; }
+.js .intro-photo { animation: introPhotoIn 1.1s var(--ease-spring) both; animation-delay: calc(var(--intro-base, .85s) + .4s); }
+html.from-site { --intro-base: 0s; }
+
+/* 2. Das Nagelbild schwebt danach ganz leicht */
+@keyframes photoFloat {
+  0%, 100% { transform: rotate(3deg) translate3d(0, 0, 0); }
+  50%      { transform: rotate(1.5deg) translate3d(0, -8px, 0); }
+}
+.js .intro-photo > img:first-child { animation: photoFloat 6s ease-in-out 2.6s infinite; }
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(12deg); }
+}
+.intro-photo .intro-flower { animation: flowerSway 5s ease-in-out 2.6s infinite; transform-origin: 30% 60%; }
+
+/* 3. Der Hauptknopf bekommt alle paar Sekunden einen Lichtschimmer */
+.intro-actions .btn-solid,
+#btn-calc-cta,
+#btn-contact-insta { position: relative; overflow: hidden; }
+.intro-actions .btn-solid::after,
+#btn-calc-cta::after,
+#btn-contact-insta::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .32), transparent);
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  animation: btnShine 5.5s ease-in-out 3s infinite;
+  pointer-events: none;
+}
+@keyframes btnShine {
+  0%, 70%  { transform: translate3d(-160%, 0, 0) skewX(-18deg); }
+  90%, 100% { transform: translate3d(330%, 0, 0) skewX(-18deg); }
+}
+
+/* 4. Leistungen erscheinen Zeile für Zeile */
+.js .service-list li { opacity: 0; transform: translate3d(0, 16px, 0); }
+.is-in.service-list li { opacity: 1; transform: none; transition: opacity .7s var(--ease-out), transform .8s var(--ease-spring); }
+.is-in.service-list li:nth-child(2) { transition-delay: .09s; }
+.is-in.service-list li:nth-child(3) { transition-delay: .18s; }
+.is-in.service-list li:nth-child(4) { transition-delay: .27s; }
+
+/* 5. Die vier Level-Bilder kommen versetzt herein */
+/* only opacity: on a computer the tiles also drift with the scroll (inline transform) */
+.js #arbeiten .tile { opacity: 0; }
+#arbeiten .is-in .tile { opacity: 1; transition: opacity .9s var(--ease-out); }
+#arbeiten .is-in .tile:nth-child(2) { transition-delay: .1s; }
+#arbeiten .is-in .tile:nth-child(3) { transition-delay: .2s; }
+#arbeiten .is-in .tile:nth-child(4) { transition-delay: .3s; }
+
+/* 6. Die Hibiskusblüten wiegen sich sanft */
+.service-bloom img, .showcase-bloom img { animation: flowerSway 6s ease-in-out infinite; transform-origin: 50% 70%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .intro-eyebrow, .js .intro-brand, .js .intro-title, .js .intro-text,
+  .js .intro-actions, .js .intro-availability, .js .intro-photo,
+  .js .intro-photo > img:first-child, .intro-photo .intro-flower,
+  .service-bloom img, .showcase-bloom img { animation: none !important; opacity: 1 !important; }
+  .intro-actions .btn-solid::after, #btn-calc-cta::after, #btn-contact-insta::after { display: none; }
+  .js .service-list li, .js #arbeiten .tile { opacity: 1 !important; transform: none !important; }
+}
