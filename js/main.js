@@ -2020,6 +2020,36 @@
     addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 200); });
   }
 
+  /* Saison-Blase: schwebt unten rechts, sobald der Einstieg steht, und geht
+     aus dem Weg, wenn der Preisrechner (mit eigener Hinweiszeile) oder der
+     Gutschein im Bild ist. Geschlossen bleibt sie bis zum nächsten Besuch zu;
+     gespeichert wird dafür nichts. */
+  function initSeasonBubble() {
+    var el = document.getElementById('season-bubble');
+    if (!el) return;
+    var calc = document.getElementById('preise');
+    var gift = document.getElementById('gutschein');
+    var closed = false, ready = false;
+
+    function check() {
+      if (closed || !ready) return;
+      var vh = innerHeight;
+      var reachedCalc = calc && calc.getBoundingClientRect().top < vh * 0.85;
+      var g = gift && gift.getBoundingClientRect();
+      var giftInView = g && g.top < vh && g.bottom > 0;
+      el.classList.toggle('on', !reachedCalc && !giftInView);
+    }
+
+    el.hidden = false;
+    setTimeout(function () { ready = true; check(); }, reduce || fromSite ? 600 : 2600);
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    el.querySelector('.season-bubble-close').addEventListener('click', function () {
+      closed = true;
+      el.classList.remove('on');
+    });
+  }
+
   function initAll() {
     // Each feature is started on its own. If one throws, the rest still come up.
     function start(name, fn) {
@@ -2034,7 +2064,7 @@
       ['HeroShow', initHeroShow], ['ShowcaseOrt', initShowcasePlacement], ['Lightbox', initLightbox],
       ['Marquee', initMarqueeAndParallax],
       ['Rechner', initPriceCalculator], ['Preisleiste', initPriceBar], ['Gutschein', initGift],
-      ['Regeln', initRules], ['Hinweis', initHint], ['Anfragen', initRequests]
+      ['Regeln', initRules], ['Hinweis', initHint], ['Anfragen', initRequests], ['Saison', initSeasonBubble]
     ].concat(SHOW_VINE_AND_PETALS ? [['Vine', initLivingVine], ['Petals', initFloatingPetals]] : [])
      .forEach(function (pair) { start(pair[0], pair[1]); });
   }

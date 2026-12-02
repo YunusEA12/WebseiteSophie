@@ -4667,3 +4667,79 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
   .season-chip:hover { color: #F7F2EA; }
   .season-chip:hover span:last-child { transform: translate3d(3px, 0, 0); }
 }
+
+/* Saison-Blase: schwebt unten rechts, wippt leicht, glitzert ab und zu */
+.season-bubble {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  z-index: 70;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(.85);
+  pointer-events: none;
+  transition: opacity .5s var(--ease-out), transform .7s var(--ease-spring);
+}
+.season-bubble.on { opacity: 1; transform: none; pointer-events: auto; }
+.season-bubble-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem 1.05rem .6rem .6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 179, 109, .45);
+  background: rgba(26, 21, 17, .82);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 77, 134, .08), 0 8px 26px -12px rgba(229, 20, 95, .55);
+  color: #F7F2EA;
+  animation: bubbleBob 3.6s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.season-bubble-ico {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #EE2A6E, #CF1059);
+  font-size: 1.15rem;
+  animation: giftWiggle 4s ease-in-out 1s infinite;
+}
+.season-bubble-text { display: flex; flex-direction: column; line-height: 1.25; font-size: .74rem; color: #C4B3A3; }
+.season-bubble-text b { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 1.25rem; color: #F6D896; line-height: 1.05; }
+.season-bubble-close {
+  position: absolute;
+  top: -.45rem;
+  right: -.35rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 179, 109, .45);
+  background: #14100D;
+  color: #C4B3A3;
+  font-size: .9rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.season-bubble-close::before { content: ""; position: absolute; inset: -.6rem; }
+@keyframes bubbleBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+@keyframes giftWiggle {
+  0%, 78%, 100% { transform: none; }
+  82% { transform: rotate(-14deg) scale(1.08); }
+  88% { transform: rotate(12deg) scale(1.08); }
+  94% { transform: rotate(-6deg); }
+}
+@media (hover: hover) {
+  .season-bubble-link:hover { border-color: #FF4D86; }
+  .season-bubble-close:hover { color: #FF4D86; }
+}
+.season-bubble-link:focus-visible, .season-bubble-close:focus-visible { outline: 2px solid #FF4D86; outline-offset: 3px; }
+.season-bubble-link:active { opacity: .85; }
+.season-bubble-close:active { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) {
+  .season-bubble-link, .season-bubble-ico { animation: none; }
+}

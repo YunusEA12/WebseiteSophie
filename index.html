@@ -73,7 +73,7 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=ee757c92">
 <link rel="stylesheet" href="css/tailwind-base.css?v=07d44d62">
-<link rel="stylesheet" href="css/style.css?v=dd66176c">
+<link rel="stylesheet" href="css/style.css?v=d8a50c36">
 <link rel="stylesheet" href="css/tailwind-utils.css?v=735c9c50">
 </head>
 <body class="antialiased">
@@ -267,8 +267,6 @@
   <div class="intro-backdrop" aria-hidden="true"></div>
   <div class="intro-layout">
     <div class="intro-copy">
-      <!-- SAISON-HINWEIS: zum Ausschalten diese eine Zeile löschen -->
-      <a href="#gutschein" class="season-chip"><span aria-hidden="true">🎄</span> Weihnachten: Gutschein verschenken <span aria-hidden="true">→</span></a>
       <p class="intro-eyebrow">Nageldesign · Homestudio in Stuttgart</p>
       <h1 class="t-script intro-brand">gerberxnails</h1>
       <h2 class="t-display intro-title">Fühl dich wie <em>zu Hause.</em></h2>
@@ -315,7 +313,7 @@
 <div id="showcaseHome" hidden></div>
 <!-- ============ SHOWCASE: die Arbeiten laufen randlos durch ============ -->
 <section id="showcase" class="relative" aria-label="Arbeiten im Wechsel">
-  <div class="showcase-intro"><h2 class="t-display">Ein paar meiner Sets</h2><p>Wisch einfach durch.</p></div>
+  <div class="showcase-intro"><h2 class="t-display">Ein paar meiner <em>Sets</em></h2><p>Wisch einfach durch.</p></div>
   <div id="heroShow" class="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]" role="region" aria-roledescription="Karussell" aria-label="Nageldesigns">
     <button class="showcase-arrow showcase-prev" type="button" aria-label="Vorheriges Set">‹</button>
     <button class="showcase-arrow showcase-next" type="button" aria-label="Nächstes Set">›</button>
@@ -503,7 +501,7 @@
   <div class="mx-auto max-w-[88rem]">
     <div class="js-rv mb-10">
       <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">So einfach geht&rsquo;s</p>
-      <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">So kommst du zu deinem Termin</h2>
+      <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">So kommst du zu deinem <em>Termin</em></h2>
     </div>
     <ol class="js-rv steps">
       <li class="rv step">
@@ -540,7 +538,7 @@
     <div class="js-rv flex flex-wrap items-end justify-between gap-6 mb-10">
       <div>
         <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">Kurz vorab</p>
-        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Meine Regeln</h2>
+        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Meine <em>Regeln</em></h2>
       </div>
       <button type="button" data-open="dlg-policy" data-mag class="btn btn-line px-5 py-3 text-[.85rem]">
         <span>Alle Regeln &amp; AGB lesen &rarr;</span>
@@ -619,7 +617,7 @@
     <div class="js-rv faq-wrap">
       <div class="faq-head">
         <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">Gut zu wissen</p>
-        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Häufige Fragen</h2>
+        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Häufige <em>Fragen</em></h2>
         <p class="faq-more">Deine Frage ist nicht dabei? Schreib mir einfach per <a href="#kontakt">Instagram-DM</a>.</p>
       </div>
       <div class="rv faq-list">
@@ -708,6 +706,7 @@
           </a>
           <!-- the address stays off the indexed homepage; the imprint has it -->
           <p class="kontakt-alt">Kein Instagram? Schreib mir gern eine E-Mail an <a href="mailto:gerberxnails@gmx.de">gerberxnails@gmx.de</a>.</p>
+          <p class="kontakt-alt">Für Kooperationen bitte nur per E-Mail an <a href="mailto:gerberxnails@gmx.de?subject=Kooperation">gerberxnails@gmx.de</a>, nicht per DM.</p>
         </div>
 
       </div>
@@ -842,6 +841,13 @@
 </div>
 </aside>
 
+<!-- SAISON-BLASE: schwebt unten rechts, bis der Preisrechner erreicht ist.
+     Zum Ausschalten diesen Block löschen. -->
+<div id="season-bubble" class="season-bubble" hidden>
+  <a href="#gutschein" class="season-bubble-link"><span class="season-bubble-ico" aria-hidden="true">🎁</span><span class="season-bubble-text"><b>Noch ein Geschenk?</b>Gutschein zu Weihnachten</span></a>
+  <button type="button" class="season-bubble-close" aria-label="Hinweis schließen">&times;</button>
+</div>
+
 <!-- ============ FOOTER ============ -->
 <div class="leo-tex foot-fade" aria-hidden="true"></div>
 <footer class="px-5 sm:px-8 pt-8 pb-10">
@@ -872,6 +878,6 @@
 </footer>
 
 
-<script src="js/main.js?v=3f5e72f9" defer></script>
+<script src="js/main.js?v=3fdffa1b" defer></script>
 </body>
 </html>
