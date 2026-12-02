@@ -24,11 +24,11 @@ gesperrt („noindex“), also noch nicht öffentlich teilen.
 | | Stand |
 | --- | --- |
 | Domain gerberxnails.de | bei netcup gekauft und bezahlt (Kundenkonto Sophie, Bestellung 54547715), verlängert sich am 26.11.2027 automatisch, ca. 5 €/Jahr |
-| DNS (netcup CloudDNS) | 4× A, 4× AAAA auf GitHub Pages, CNAME www → yunusea12.github.io., TXT für die GitHub-Verifizierung |
+| DNS (netcup CloudDNS) | 11 Einträge: 4× A, 4× AAAA auf GitHub Pages, CNAME www → yunusea12.github.io., TXT `_github-pages-challenge-YunusEA12` (GitHub) und TXT `@` google-site-verification (Google). Die beiden TXT-Einträge dauerhaft stehen lassen |
 | GitHub | Domain verifiziert, Custom domain eingetragen (Datei `CNAME`), „Enforce HTTPS“ an |
 | HTTPS | gerberxnails.de: Let's-Encrypt-Zertifikat, erneuert sich automatisch. www: wartete am 2.12. noch auf GitHubs Prüfung |
-| Google | Startseite freigegeben; Impressum, Datenschutz, Widerruf, 404 bleiben dauerhaft auf „noindex“ |
-| Abnahme live | 10 von 11 Tests bestanden (offen nur das www-Zertifikat) |
+| Google | Startseite freigegeben; Impressum, Datenschutz, Widerruf, 404 bleiben dauerhaft auf „noindex“. Search Console: Domain-Property bestätigt, Sitemap eingereicht, Indexierung beantragt |
+| Abnahme live | 10 von 11 Tests bestanden (offen nur das www-Zertifikat). Linkvorschau (share.jpg 1200×630, og-Tags) und 301 von http auf https geprüft. GitHub Pages sendet für eigene Domains keinen HSTS-Header; nicht einstellbar, unkritisch |
 
 Bei netcup zeigt CloudDNS beim Speichern manchmal „Eingabefehler“, übernimmt die Einträge aber
 trotzdem nach einigen Minuten (Seriennummer der Zone steigt). Nicht mehrfach speichern, erst prüfen.
@@ -125,7 +125,7 @@ GitHub-Seite nutzt.
       *„Die Domain läuft, schalte die Seite für Google frei.“*
       Impressum, Datenschutz und Widerruf bleiben auf „noindex“, damit die Wohnadresse nicht
       über Suchmaschinen auffindbar ist.
-- [ ] [Google Search Console](https://search.google.com/search-console) (kostenlos, ohne
+- [x] [Google Search Console](https://search.google.com/search-console) (kostenlos, ohne
       Tracking auf der Seite): Property „Domain“ → `gerberxnails.de` → den angezeigten
       TXT-Eintrag beim Domain-Anbieter anlegen → bestätigen. Dann unter „Sitemaps“
       `https://gerberxnails.de/sitemap.xml` einreichen. Zeigt, ob Google die Seite gefunden hat,
