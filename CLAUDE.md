@@ -63,7 +63,7 @@
 - Livegang, offene Fragen an Sophie, Preise und Pflege: `LIVEGANG.md`.
 
 ## Gestaltung und Inhalte (12. November 2026)
-- Einstieg: klare Leistungsbeschreibung, großes Nagelbild rechts am Desktop, am Handy zwischen Text und Anfrage. Kein „ab 50 €“-Werbeblock, kein zweites Profilbild.
+- Einstieg: klare Leistungsbeschreibung, großes Nagelbild rechts am Desktop; am Handy (Wunsch 2. Dezember 2026) nur als kleine schräge Karte rechts neben den Knöpfen, Text linksbündig, nicht groß und mittig. Kein „ab 50 €“-Werbeblock, kein zweites Profilbild.
 - Das Laufband und der allgemeine „No Gatekeeping“-Abschnitt wurden zugunsten eines kürzeren Wegs zum Rechner entfernt.
 - Leistungen sind erklärende Textzeilen, keine glänzenden Tags oder scheinbaren Buttons.
 - Slideshow: am Handy direkt nach dem Einstieg mit Überschrift, Pfeilen, Wischen und Pause; am Desktop im Kontaktbereich. Das Portfolio bleibt bei genau vier Design-Level-Beispielen, weitere Arbeiten gibt es auf Instagram.

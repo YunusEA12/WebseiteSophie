@@ -4293,3 +4293,42 @@ main:focus { outline: none; }
   #heroShow div:has(> .hero-dots) > .relative { width: 100%; }
   #heroShow .hero-dots { align-self: flex-start; }
 }
+
+/* Handy: das Nagelbild stand groß und mittig zwischen Text und Knöpfen.
+   Jetzt sitzt es als kleine, schräge Karte rechts neben den beiden Knöpfen;
+   der Text steht linksbündig darüber. Computer unverändert. */
+@media (max-width: 639px) {
+  .intro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    grid-template-areas:
+      "eyebrow eyebrow"
+      "brand   brand"
+      "title   title"
+      "text    text"
+      "actions photo"
+      "avail   avail";
+    column-gap: 1rem;
+    text-align: left;
+    align-items: center;
+  }
+  .intro-eyebrow { grid-area: eyebrow; }
+  .intro-brand { grid-area: brand; }
+  .intro-title { grid-area: title; }
+  .intro-text { grid-area: text; max-width: none; }
+  .intro-actions { grid-area: actions; max-width: none; margin-top: 1.4rem; }
+  .intro-photo {
+    grid-area: photo;
+    width: 100%;
+    margin: 1.4rem 0 0;
+    transform: rotate(4deg);
+  }
+  .intro-photo > img:first-child { border-radius: 18px; }
+  .intro-photo .intro-flower { width: 42%; right: -12%; top: -14%; }
+  .intro-availability { grid-area: avail; }
+}
+
+/* Tablet: zentriert wie bisher, das Bild aber deutlich kleiner */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .intro-photo { width: 170px; margin-top: 1.25rem; }
+}
