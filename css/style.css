@@ -4588,38 +4588,43 @@ h3.step-title { font-size: 1.6rem !important; }
 }
 @media (min-width: 640px) and (max-width: 1023px) { .season-chip { order: 0; align-self: center; } }
 
-/* kleine Nägel an den Längen: wachsen von S bis XL mit */
-.nail-ico {
-  display: block;
-  width: 13px;
-  height: calc(14px + var(--grow, 0px));
-  margin: .45rem 0 0;
-  border-radius: 50% 50% 38% 38% / 62% 62% 30% 30%;
-  background: linear-gradient(180deg, #FFC2D8 0%, #FF4D86 55%, #C2124F 100%);
-  box-shadow: inset 0 2px 2px rgba(255, 255, 255, .55), 0 3px 8px -3px rgba(229, 20, 95, .7);
-  transform-origin: 50% 100%;
-  transition: transform .45s var(--ease-spring);
-}
-.nail-s  { --grow: 0px; }
-.nail-m  { --grow: 6px; }
-.nail-l  { --grow: 12px; }
-.nail-xl { --grow: 19px; }
-.opt[aria-checked="true"] .nail-ico {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFD6E5 55%, #FFB3CE 100%);
-  animation: nailPop .6s var(--ease-spring);
-}
-@keyframes nailPop {
-  0%   { transform: scaleY(.6); }
-  60%  { transform: scaleY(1.12); }
-  100% { transform: scaleY(1); }
-}
-@media (max-width: 640px) {
-  .opt .nail-ico { margin: .3rem auto .15rem; }
+@media (prefers-reduced-motion: reduce) {
+  .season-chip { animation: none !important; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .season-chip, .opt[aria-checked="true"] .nail-ico { animation: none !important; }
+
+/* ==========================================================================
+   EINSTIEG IM MODE-LOOK (Dezember 2026)
+   Bodoni Moda (SIL OFL, selbst gehostet): hoher Kontrast wie auf
+   Magazin-Covern. Nur im Einstieg, damit es besonders bleibt.
+   ========================================================================== */
+h2.t-display.intro-title {
+  font-family: "Bodoni Moda", "Playfair Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.02em !important;
+  line-height: 1 !important;
+  font-size: clamp(2.6rem, 5vw, 4.4rem) !important;
 }
-@media (min-width: 641px) {
-  .opt .nail-ico { display: inline-block; vertical-align: -3px; margin: 0 0 0 .7rem; width: 11px; }
+.intro-title em {
+  display: inline-block;
+  font-style: italic;
+  color: #E0B36D;
+  background: linear-gradient(100deg, #C69853 0%, #F6D896 35%, #E0B36D 55%, #F9E3B4 70%, #C69853 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: .08em;
+}
+.intro-eyebrow {
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic;
+  font-size: .95rem !important;
+  letter-spacing: .04em !important;
+  text-transform: none;
+}
+.intro-availability { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-size: .9rem !important; }
+@media (max-width: 639px) {
+  h2.t-display.intro-title { font-size: clamp(2.3rem, 10.5vw, 2.9rem) !important; }
+  .intro-title em { display: block; }
+  .intro-eyebrow { font-size: .88rem !important; }
 }
