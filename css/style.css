@@ -4668,14 +4668,14 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
   .season-chip:hover span:last-child { transform: translate3d(3px, 0, 0); }
 }
 
-/* Saison-Blase: schwebt unten rechts, wippt leicht, glitzert ab und zu */
+/* Saison-Blase: schwebt oben rechts unter der Leiste, wippt leicht, glitzert ab und zu */
 .season-bubble {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
-  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  top: calc(4.4rem + env(safe-area-inset-top));
   z-index: 70;
   opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(.85);
+  transform: translate3d(0, -24px, 0) scale(.85);
   pointer-events: none;
   transition: opacity .5s var(--ease-out), transform .7s var(--ease-spring);
 }
@@ -4743,3 +4743,5 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
 @media (prefers-reduced-motion: reduce) {
   .season-bubble-link, .season-bubble-ico { animation: none; }
 }
+
+.kontakt-alt-2 { margin-top: .5rem; }
