@@ -19,6 +19,20 @@ gesperrt („noindex“), also noch nicht öffentlich teilen.
 
 ---
 
+## Stand des Livegangs (2. Dezember 2026)
+
+| | Stand |
+| --- | --- |
+| Domain gerberxnails.de | bei netcup gekauft und bezahlt (Kundenkonto Sophie, Bestellung 54547715), verlängert sich am 26.11.2027 automatisch, ca. 5 €/Jahr |
+| DNS (netcup CloudDNS) | 4× A, 4× AAAA auf GitHub Pages, CNAME www → yunusea12.github.io., TXT für die GitHub-Verifizierung |
+| GitHub | Domain verifiziert, Custom domain eingetragen (Datei `CNAME`), „Enforce HTTPS“ an |
+| HTTPS | gerberxnails.de: Let's-Encrypt-Zertifikat, erneuert sich automatisch. www: wartete am 2.12. noch auf GitHubs Prüfung |
+| Google | Startseite freigegeben; Impressum, Datenschutz, Widerruf, 404 bleiben dauerhaft auf „noindex“ |
+| Abnahme live | 10 von 11 Tests bestanden (offen nur das www-Zertifikat) |
+
+Bei netcup zeigt CloudDNS beim Speichern manchmal „Eingabefehler“, übernimmt die Einträge aber
+trotzdem nach einigen Minuten (Seriennummer der Zone steigt). Nicht mehrfach speichern, erst prüfen.
+
 ## Schritt 1: Mit Sophie klären
 
 - [ ] **W-IdNr. oder USt-IdNr.?** Die Wirtschafts-Identifikationsnummer vergibt das
