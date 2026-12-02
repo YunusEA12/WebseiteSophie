@@ -1,7 +1,7 @@
 # Livegang: Anleitung und Checkliste
 
-**Kurz:** Die Website ist fertig. Für den Start fehlen nur noch die Domain und ein
-paar Antworten von Sophie.
+**Kurz:** Die Website ist seit dem 2. Dezember 2026 live unter <https://gerberxnails.de> (Domain bei
+netcup, Hosting GitHub Pages, HTTPS erzwungen, für Google freigegeben). Offen sind noch Antworten von Sophie.
 
 Zum Abhaken und Weiterschicken gibt es die Liste auch als Seite, aufgeteilt nach Sophie
 und Yunus, mit fertiger Nachricht an Sophie: <https://claude.ai/artifact/HqA1p8sabKQmjtEPrwskis>
@@ -106,7 +106,7 @@ GitHub-Seite nutzt.
 
 ## Schritt 4: Für Google freischalten
 
-- [ ] In `index.html` die Zeile `<meta name="robots" content="noindex, nofollow">` samt
+- [x] In `index.html` die Zeile `<meta name="robots" content="noindex, nofollow">` samt
       Kommentar darüber löschen, dann `node stamp.mjs`, committen, pushen. Oder Claude sagen:
       *„Die Domain läuft, schalte die Seite für Google frei.“*
       Impressum, Datenschutz und Widerruf bleiben auf „noindex“, damit die Wohnadresse nicht
