@@ -73,7 +73,7 @@
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=e0f4efcc">
 <link rel="stylesheet" href="css/tailwind-base.css?v=07d44d62">
-<link rel="stylesheet" href="css/style.css?v=8d6cb4b1">
+<link rel="stylesheet" href="css/style.css?v=8967fd7a">
 <link rel="stylesheet" href="css/tailwind-utils.css?v=735c9c50">
 </head>
 <body class="antialiased">
@@ -200,7 +200,7 @@
       <a href="#leistungen" class="navlink text-[.84rem] hover:text-white transition-colors">Leistungen</a>
       <a href="#preise"     class="navlink text-[.84rem] hover:text-white transition-colors">Preisrechner</a>
       <a href="#arbeiten"   class="navlink text-[.84rem] hover:text-white transition-colors">Arbeiten</a>
-      <a href="#policy"     class="navlink text-[.84rem] hover:text-white transition-colors">Studio Policy</a>
+      <a href="#policy"     class="navlink text-[.84rem] hover:text-white transition-colors">Regeln</a>
       <a href="#gutschein"  class="navlink text-[.84rem] hover:text-white transition-colors">Gutschein</a>
       <a href="#kontakt"    class="navlink text-[.84rem] hover:text-white transition-colors">Kontakt</a>
     </nav>
@@ -240,7 +240,7 @@
       <a href="#leistungen" class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Leistungen</a>
       <a href="#preise"     class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Preisrechner</a>
       <a href="#arbeiten"   class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Arbeiten</a>
-      <a href="#policy"     class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Studio Policy</a>
+      <a href="#policy"     class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Meine Regeln</a>
       <a href="#gutschein"  class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Gutschein</a>
       <a href="#faq"        class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Häufige Fragen</a>
       <a href="#kontakt"    class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Kontakt</a>
@@ -267,6 +267,8 @@
   <div class="intro-backdrop" aria-hidden="true"></div>
   <div class="intro-layout">
     <div class="intro-copy">
+      <!-- SAISON-HINWEIS: zum Ausschalten diese eine Zeile löschen -->
+      <a href="#gutschein" class="season-chip"><span aria-hidden="true">🎄</span> Weihnachten: Gutschein verschenken <span aria-hidden="true">→</span></a>
       <p class="intro-eyebrow">NAGELDESIGN · HOMESTUDIO IN STUTTGART</p>
       <h1 class="t-script intro-brand">gerberxnails</h1>
       <h2 class="t-display intro-title">Fühl dich wie <em>zu Hause.</em></h2>
@@ -384,10 +386,10 @@
         <fieldset class="rounded-[18px] border border-chalk/12 bg-surf-1 p-5 flex flex-col">
           <legend class="t-display text-[.72rem] uppercase tracking-[.18em] text-chalk-mute px-1">Länge</legend>
           <div class="mt-3 flex-1 flex flex-col gap-2" role="radiogroup" aria-label="Länge">
-            <button type="button" class="opt flex-1" role="radio" aria-checked="true"  data-len="40"><span><span class="opt-name">Kurz</span><span class="opt-size"><span class="opt-dot"> &middot; </span>S</span></span><span class="t-display">40&thinsp;&euro;</span></button>
-            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="45"><span><span class="opt-name">Medium</span><span class="opt-size"><span class="opt-dot"> &middot; </span>M</span></span><span class="t-display">45&thinsp;&euro;</span></button>
-            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="50"><span><span class="opt-name">Lang</span><span class="opt-size"><span class="opt-dot"> &middot; </span>L</span></span><span class="t-display">50&thinsp;&euro;</span></button>
-            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="60"><span><span class="opt-name">Extra Lang</span><span class="opt-size"><span class="opt-dot"> &middot; </span>XL</span></span><span class="t-display">60&thinsp;&euro;</span></button>
+            <button type="button" class="opt flex-1" role="radio" aria-checked="true"  data-len="40"><span><span class="opt-name">Kurz</span><span class="opt-size"><span class="opt-dot"> &middot; </span>S</span><span class="nail-ico nail-s" aria-hidden="true"></span></span><span class="t-display">40&thinsp;&euro;</span></button>
+            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="45"><span><span class="opt-name">Medium</span><span class="opt-size"><span class="opt-dot"> &middot; </span>M</span><span class="nail-ico nail-m" aria-hidden="true"></span></span><span class="t-display">45&thinsp;&euro;</span></button>
+            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="50"><span><span class="opt-name">Lang</span><span class="opt-size"><span class="opt-dot"> &middot; </span>L</span><span class="nail-ico nail-l" aria-hidden="true"></span></span><span class="t-display">50&thinsp;&euro;</span></button>
+            <button type="button" class="opt flex-1" role="radio" aria-checked="false" data-len="60"><span><span class="opt-name">Extra Lang</span><span class="opt-size"><span class="opt-dot"> &middot; </span>XL</span><span class="nail-ico nail-xl" aria-hidden="true"></span></span><span class="t-display">60&thinsp;&euro;</span></button>
           </div>
         </fieldset>
 
@@ -538,7 +540,7 @@
     <div class="js-rv flex flex-wrap items-end justify-between gap-6 mb-10">
       <div>
         <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">Kurz vorab</p>
-        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Studio Policy</h2>
+        <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Meine Regeln</h2>
       </div>
       <button type="button" data-open="dlg-policy" data-mag class="btn btn-line px-5 py-3 text-[.85rem]">
         <span>Alle Regeln &amp; AGB lesen &rarr;</span>
@@ -737,12 +739,12 @@
 <!-- ============ STUDIO POLICY DIALOG ============ -->
 <dialog id="dlg-policy" class="sheet" aria-labelledby="t-policy">
   <div class="flex items-center justify-between gap-4 px-[clamp(1.25rem,4vw,2.5rem)] pt-6 pb-4">
-    <h2 id="t-policy" class="t-display text-[1.5rem]">Studio Policy &bull; AGB</h2>
+    <h2 id="t-policy" class="t-display text-[1.5rem]">Meine Regeln &amp; AGB</h2>
     <button type="button" data-close class="btn btn-line w-10 h-10 p-0 text-[1.1rem]" aria-label="Schließen"><span>&times;</span></button>
   </div>
   <div class="sheet-body">
     <p class="rounded-xl bg-neon-pink/8 border border-neon-pink/25 px-4 py-3 text-[.86rem]">
-      <strong>Good to know!</strong> Lies dir das bitte kurz durch, bevor du buchst. Dann läuft alles entspannt 💕
+      <strong>Kurz vorab:</strong> Lies dir das bitte durch, bevor du buchst. Dann läuft alles entspannt 💕
     </p>
 
     <h3>1. Termine</h3>
@@ -852,7 +854,7 @@
       <a href="#leistungen" class="navlink">Leistungen</a>
       <a href="#preise"     class="navlink">Preisrechner</a>
       <a href="#arbeiten"   class="navlink">Arbeiten</a>
-      <a href="#policy"     class="navlink">Studio Policy</a>
+      <a href="#policy"     class="navlink">Regeln</a>
       <a href="#gutschein"  class="navlink">Gutschein</a>
       <a href="#faq"        class="navlink">FAQ</a>
       <a href="#kontakt"    class="navlink">Kontakt</a>
