@@ -13,9 +13,9 @@ und Yunus, mit fertiger Nachricht an Sophie: <https://claude.ai/artifact/HqA1p8s
 | Was nicht nötig ist | Webhosting-Paket, Homepage-Baukasten, SSL-Zertifikat, Cookie-Banner, E-Mail-Paket |
 
 Die Website liegt bei GitHub Pages im Projekt `YunusEA12/WebseiteSophie`. Was auf `main`
-landet, ist nach ein bis zwei Minuten online. Vorläufige Adresse:
-<https://yunusea12.github.io/WebseiteSophie/>. Sie bleibt bis zum Livegang für Google
-gesperrt („noindex“), also noch nicht öffentlich teilen.
+landet, ist nach ein bis zwei Minuten online. Die frühere Adresse
+<https://yunusea12.github.io/WebseiteSophie/> und `www.gerberxnails.de` leiten automatisch auf
+<https://gerberxnails.de> um.
 
 ---
 
@@ -169,7 +169,9 @@ Formulare). Angreifbar sind die Konten, über die sie läuft:
 - [ ] Neue Sets alle paar Monate als Fotos tauschen (Claude macht daraus die kleinen Web-Versionen).
 - [ ] Preise sofort anpassen, wenn sie sich ändern (Preisrechner, Startseite, Nachrichtentexte).
 - [ ] Urlaub oder Pausen kurz auf der Seite und in der Instagram-Story nennen.
-- [ ] Vor Weihnachten und Muttertag die Gutscheine in Stories zeigen.
+- [ ] Vor Weihnachten und Muttertag die Gutscheine in Stories zeigen. Die Blase „Gutschein zu
+      Weihnachten“ oben auf der Seite erscheint jedes Jahr von selbst vom 1. November bis
+      Heiligabend und ist danach weg.
 - [ ] Einmal im Jahr die Rechtstexte prüfen und den „Stand“ in der Datenschutzerklärung anpassen.
 - [ ] Nach den ersten 4 Wochen: Welche Fragen kommen in den DMs immer wieder? Die Antwort kommt
       in „Häufige Fragen“ (`index.html`, Abschnitt `#faq`), kurz und nur mit Angaben, die stimmen.

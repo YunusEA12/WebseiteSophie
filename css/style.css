@@ -4337,7 +4337,9 @@ main:focus { outline: none; }
    Wischen kommen erst nach den Leistungen */
 @media (max-width: 639px) {
   #top > .intro { min-height: 100svh; align-content: center; padding: 5.5rem 1.25rem 2.25rem; }
-  .intro-brand { font-size: clamp(4.2rem, 19vw, 5.6rem); margin: .5rem 0 .9rem; }
+  /* the swash of the "g" reaches left of the text edge: a little room,
+     so the phone does not cut it off */
+  .intro-brand { font-size: clamp(4.2rem, 19vw, 5.6rem); margin: .5rem 0 .9rem; padding-left: .09em; }
   .intro-title { font-size: 1.85rem; }
   .intro-text { font-size: 1rem; line-height: 1.65; margin-top: .9rem; }
   .intro-actions, .intro-photo { margin-top: 2rem; }

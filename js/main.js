@@ -2020,13 +2020,17 @@
     addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 200); });
   }
 
-  /* Saison-Blase: schwebt unten rechts, sobald der Einstieg steht, und geht
+  /* Saison-Blase: schwebt oben rechts, sobald der Einstieg steht, und geht
      aus dem Weg, wenn der Preisrechner (mit eigener Hinweiszeile) oder der
      Gutschein im Bild ist. Geschlossen bleibt sie bis zum nächsten Besuch zu;
-     gespeichert wird dafür nichts. */
+     gespeichert wird dafür nichts. Sie wirbt für Weihnachten und zeigt sich
+     deshalb nur vom 1. November bis Heiligabend, jedes Jahr von selbst. */
   function initSeasonBubble() {
     var el = document.getElementById('season-bubble');
     if (!el) return;
+    var now = new Date();
+    var christmasSeason = now.getMonth() === 10 || (now.getMonth() === 11 && now.getDate() <= 24);
+    if (!christmasSeason) return;
     var calc = document.getElementById('preise');
     var gift = document.getElementById('gutschein');
     var closed = false, ready = false;
