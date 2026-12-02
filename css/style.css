@@ -4628,3 +4628,20 @@ h2.t-display.intro-title {
   .intro-title em { display: block; }
   .intro-eyebrow { font-size: .88rem !important; }
 }
+
+/* Wunsch: "Fühl dich wie zu Hause." in derselben Schreibschrift wie
+   "I make your nails look amazing." (Pinyon Script) */
+h2.t-display.intro-title {
+  font-family: "Pinyon Script", "Alex Brush", cursive !important;
+  font-size: clamp(2.8rem, 5.4vw, 4.6rem) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.15 !important;
+  color: #F7F2EA;
+}
+h2.t-display.intro-title em { font-style: normal; display: inline; padding-right: .05em; }
+@media (max-width: 639px) {
+  h2.t-display.intro-title { font-size: clamp(2.5rem, 11vw, 3rem) !important; }
+}
+@media (max-width: 639px) {
+  h2.t-display.intro-title em { display: block; white-space: nowrap; }
+}

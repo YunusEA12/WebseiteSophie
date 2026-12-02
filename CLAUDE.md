@@ -70,4 +70,4 @@
 - Gutschein am Handy kompakt mit kleiner Vorschau. Alle Beträge und Anfragefunktionen bleiben erhalten.
 - Verfügbarkeit anfragen, keine Wunschtage versprechen. Wenige Termine, Stammkundinnen bevorzugt, Neukundinnen nach Kapazität.
 - Texte in Sophies Ton (Wunsch 2. Dezember 2026): locker, Ich-Form, kurze Sätze, wie in ihren DMs; keine glatten Werbefloskeln. Rechtstexte (AGB-Dialog ab Punkt 1, Impressum, Datenschutz, Widerruf) bleiben förmlich.
-- Schriften (Dezember 2026): Einstieg (Unterzeile, Titel, Hinweis) Bodoni Moda, übrige Überschriften Instrument Serif (beide OFL, fonts/), Schriftzug Pinyon Script, Knöpfe/Preise Space Grotesk, Text Inter. Nur Schriften mit SIL Open Font License, immer selbst gehostet, nie von Google Fonts laden.
+- Schriften (Dezember 2026): Einstieg-Titel „Fühl dich wie zu Hause.“ in Pinyon Script (Wunsch: wie „I make your nails look amazing.“), Unterzeile und Terminhinweis Bodoni Moda kursiv, übrige Überschriften Instrument Serif (beide OFL, fonts/), Schriftzug Pinyon Script, Knöpfe/Preise Space Grotesk, Text Inter. Nur Schriften mit SIL Open Font License, immer selbst gehostet, nie von Google Fonts laden.
