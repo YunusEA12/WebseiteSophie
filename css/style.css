@@ -4332,3 +4332,14 @@ main:focus { outline: none; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .intro-photo { width: 170px; margin-top: 1.25rem; }
 }
+
+/* Handy: der Einstieg füllt den ersten Bildschirm ganz aus; die Sets zum
+   Wischen kommen erst nach den Leistungen */
+@media (max-width: 639px) {
+  #top > .intro { min-height: 100svh; align-content: center; padding: 5.5rem 1.25rem 2.25rem; }
+  .intro-brand { font-size: clamp(4.2rem, 19vw, 5.6rem); margin: .5rem 0 .9rem; }
+  .intro-title { font-size: 1.85rem; }
+  .intro-text { font-size: 1rem; line-height: 1.65; margin-top: .9rem; }
+  .intro-actions, .intro-photo { margin-top: 2rem; }
+  .intro-availability { margin-top: 1.25rem; }
+}

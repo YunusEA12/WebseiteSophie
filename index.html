@@ -72,7 +72,7 @@
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=6096b837">
 <link rel="stylesheet" href="css/tailwind-base.css?v=07d44d62">
-<link rel="stylesheet" href="css/style.css?v=d842c8e1">
+<link rel="stylesheet" href="css/style.css?v=4320052e">
 <link rel="stylesheet" href="css/tailwind-utils.css?v=735c9c50">
 </head>
 <body class="antialiased">
@@ -268,13 +268,13 @@
     <div class="intro-copy">
       <p class="intro-eyebrow">NAGELDESIGN · HOMESTUDIO IN STUTTGART</p>
       <h1 class="t-script intro-brand">gerberxnails</h1>
-      <h2 class="t-display intro-title">Deine Nägel. Dein Stil.</h2>
-      <p class="intro-text">Von schlicht bis ausdrucksstark: individuelle Nail Art von Sophie – mit russischer Maniküre bei jedem Set.</p>
+      <h2 class="t-display intro-title">Fühl dich wie zu Hause.</h2>
+      <p class="intro-text">Hey, ich bin Sophie! In meinem kleinen Homestudio in Stuttgart mach ich dir deine Nägel, russische Maniküre ist immer mit dabei.</p>
       <div class="intro-actions">
         <a href="https://ig.me/m/gerberxnails" target="_blank" rel="noopener noreferrer" data-send="general" class="btn btn-solid">Verfügbarkeit anfragen</a>
         <a href="#preise" class="btn btn-line">Preis berechnen</a>
       </div>
-      <p class="intro-availability">Wenige freie Termine · Neukundinnen nach Kapazität</p>
+      <p class="intro-availability">Meine Termine sind knapp. Schreib mir einfach, ich schau, was geht.</p>
     </div>
     <figure class="intro-photo">
       <img src="brand_assets/sets/gold-gems-close.webp" alt="Goldene Strasssteine und braune French auf Sophies Nageldesign" width="720" height="900" fetchpriority="high" decoding="async">
@@ -284,11 +284,34 @@
   </div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
+<!-- ============ LEISTUNGEN ============ -->
+<section id="leistungen" class="relative px-5 sm:px-8 py-[clamp(4rem,10vw,8rem)] scroll-mt-20">
+  <div class="mx-auto max-w-[88rem]">
+    <div class="js-rv flex items-center justify-between gap-6 mb-8">
+      <div>
+        <h2 class="t-display text-[clamp(2rem,6vw,4.4rem)] tracking-[-.04em]">Leistungen</h2>
+        <p class="t-script text-[clamp(1.6rem,5vw,2.3rem)] text-sand-bronze leading-[1.15] mt-1">I make your nails look amazing.</p>
+      </div>
+      <!-- pink hibiscus from the moodboard -->
+      <div class="service-bloom relative w-20 sm:w-28 lg:w-32 aspect-square shrink-0 pointer-events-none drop-shadow-[0_16px_30px_rgba(0,0,0,0.55)]">
+        <img src="brand_assets/hibiscus_pink.webp" alt="" aria-hidden="true" class="w-full h-full object-contain flower-bloom">
+      </div>
+    </div>
+
+    <ul class="js-rv rv service-list">
+      <li><strong>Gel-X &amp; Auffüllen</strong><span>Neues Set oder Auffüllen, ganz wie du magst.</span></li>
+      <li><strong>Nail Art</strong><span>Von einfarbig über French bis handgemalt, gern mit Charms &amp; 3D.</span></li>
+      <li><strong>Russische Maniküre</strong><span>Ist bei jedem Set mit drin.</span></li>
+      <li><strong>Soak Off</strong><span>Ich lös dir deine Nägel ab, auch ohne neues Set.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SETS ZUM WISCHEN (Handy; am Computer im Kontakt) ============ -->
 <div id="showcaseHome" hidden></div>
 <!-- ============ SHOWCASE: die Arbeiten laufen randlos durch ============ -->
 <section id="showcase" class="relative" aria-label="Arbeiten im Wechsel">
-  <div class="showcase-intro"><h2 class="t-display">Ein Einblick in meine Arbeit</h2><p>Wische durch die Sets oder nutze die Pfeile.</p></div>
+  <div class="showcase-intro"><h2 class="t-display">Ein paar meiner Sets</h2><p>Wisch einfach durch.</p></div>
   <div id="heroShow" class="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]" role="region" aria-roledescription="Karussell" aria-label="Nageldesigns">
     <button class="showcase-arrow showcase-prev" type="button" aria-label="Vorheriges Set">‹</button>
     <button class="showcase-arrow showcase-next" type="button" aria-label="Nächstes Set">›</button>
@@ -344,34 +367,11 @@
           </div>
 </section>
 
-<!-- ============ LEISTUNGEN ============ -->
-<section id="leistungen" class="relative px-5 sm:px-8 py-[clamp(4rem,10vw,8rem)] scroll-mt-20">
-  <div class="mx-auto max-w-[88rem]">
-    <div class="js-rv flex items-center justify-between gap-6 mb-8">
-      <div>
-        <h2 class="t-display text-[clamp(2rem,6vw,4.4rem)] tracking-[-.04em]">Leistungen</h2>
-        <p class="t-script text-[clamp(1.6rem,5vw,2.3rem)] text-sand-bronze leading-[1.15] mt-1">Das passt zu deinen Nägeln.</p>
-      </div>
-      <!-- pink hibiscus from the moodboard -->
-      <div class="service-bloom relative w-20 sm:w-28 lg:w-32 aspect-square shrink-0 pointer-events-none drop-shadow-[0_16px_30px_rgba(0,0,0,0.55)]">
-        <img src="brand_assets/hibiscus_pink.webp" alt="" aria-hidden="true" class="w-full h-full object-contain flower-bloom">
-      </div>
-    </div>
-
-    <ul class="js-rv rv service-list">
-      <li><strong>Gel-X &amp; Auffüllen</strong><span>Ein neues Set oder deine Nägel auffrischen.</span></li>
-      <li><strong>Nail Art</strong><span>Einfarbig, French, handgemalte Designs, Charms &amp; 3D.</span></li>
-      <li><strong>Russische Maniküre</strong><span>Bei jedem Set inklusive.</span></li>
-      <li><strong>Soak Off</strong><span>Ablösen – auch ohne neues Set.</span></li>
-    </ul>
-  </div>
-</section>
-
 <!-- ============ PREISRECHNER ============ -->
 <section id="preise" class="atmos relative px-5 sm:px-8 py-[clamp(5rem,12vw,9rem)] scroll-mt-20">
   <div class="mx-auto max-w-[88rem]">
     <div class="js-rv mb-10">
-      <p class="t-script text-[clamp(2.4rem,7vw,4.2rem)] text-sand-bronze leading-none">Dein individuelles Set</p>
+      <p class="t-script text-[clamp(2.4rem,7vw,4.2rem)] text-sand-bronze leading-none">Was darf’s sein?</p>
       <h2 class="t-display mt-2 text-[clamp(1.9rem,5vw,4rem)] tracking-[-.04em]" data-split>Stell dir dein Set zusammen</h2>
     </div>
 
@@ -461,7 +461,7 @@
     <div class="js-rv flex flex-wrap items-end justify-between gap-6 mb-9">
       <div>
         <h2 class="t-display text-[clamp(2rem,6vw,4.4rem)] tracking-[-.04em]">Arbeiten <span class="t-script text-[0.85em] text-sand-gold ml-2 font-normal lowercase">&bull; Portfolio</span></h2>
-        <p class="mt-2 text-[1.08rem] text-chalk-dim">Ein Set pro Design-Level.</p>
+        <p class="mt-2 text-[1.08rem] text-chalk-dim">So sehen die vier Design-Level bei mir aus.</p>
       </div>
     </div>
 
@@ -499,28 +499,28 @@
   <div class="mx-auto max-w-[88rem]">
     <div class="js-rv mb-10">
       <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">So einfach geht&rsquo;s</p>
-      <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">So fragst du deinen Termin an</h2>
+      <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">So kommst du zu deinem Termin</h2>
     </div>
     <ol class="js-rv steps">
       <li class="rv step">
         <span class="step-n" aria-hidden="true">1</span>
         <h3 class="step-title t-display">Set zusammenstellen</h3>
-        <p class="step-text">Länge, Design und Extras im Preisrechner wählen. Du siehst sofort deinen Preis.</p>
+        <p class="step-text">Such dir Länge, Design und Extras aus, der Preis steht gleich da.</p>
       </li>
       <li class="rv step">
         <span class="step-n" aria-hidden="true">2</span>
         <h3 class="step-title t-display">Nachricht senden</h3>
-        <p class="step-text">Ein Tipp kopiert deine fertige Nachricht und öffnet Instagram. Einfügen und senden, um die Verfügbarkeit anzufragen.</p>
+        <p class="step-text">Ein Tipp, und deine Nachricht ist kopiert. In Instagram einfügen, abschicken, fertig.</p>
       </li>
       <li class="rv step">
         <span class="step-n" aria-hidden="true">3</span>
         <h3 class="step-title t-display">Termin bestätigen</h3>
-        <p class="step-text">Wenn ein Termin frei ist, bekommst du Datum, Preis und Adresse per DM und sagst kurz „Ja“.</p>
+        <p class="step-text">Wenn ich was frei hab, schick ich dir Datum, Preis und Adresse. Du sagst kurz „Ja“.</p>
       </li>
       <li class="rv step">
         <span class="step-n" aria-hidden="true">4</span>
         <h3 class="step-title t-display">Zurücklehnen</h3>
-        <p class="step-text">Ca. 2 bis 4&nbsp;Stunden im Homestudio, russische Maniküre inklusive. Bezahlt wird bar.</p>
+        <p class="step-text">2 bis 4&nbsp;Stunden nur für dich, russische Maniküre inklusive. Bezahlt wird bar.</p>
       </li>
     </ol>
     <div class="js-rv rv steps-cta">
@@ -587,7 +587,7 @@
         <img id="gift-img" src="brand_assets/gutschein-50.webp" alt="Gutschein von gerberxnails über 50 Euro" width="800" height="567" loading="lazy" decoding="async">
       </figure>
       <div class="gift-body">
-        <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">Eine Freude zum Verschenken</p>
+        <p class="t-script text-[clamp(2.2rem,6vw,3.6rem)] text-sand-bronze leading-none">Verschenk schöne Nägel</p>
         <h2 class="t-display mt-2 text-[clamp(1.8rem,4.5vw,3rem)] tracking-[-.035em]">Gutschein</h2>
         <!-- pick an amount; the request text follows it -->
         <div class="gift-opts" role="radiogroup" aria-label="Betrag">
@@ -621,7 +621,7 @@
       <div class="rv faq-list">
         <details class="faq">
           <summary>Was ist russische Maniküre?</summary>
-          <p>Eine besonders gründliche Maniküre: Die Nagelhaut wird mit feinen Fräsaufsätzen sanft entfernt, so sitzt die Farbe ganz nah am Nagelrand. Bei mir ist sie bei jedem Set inklusive.</p>
+          <p>Dabei entferne ich deine Nagelhaut ganz vorsichtig mit feinen Aufsätzen. So sitzt die Farbe richtig nah am Rand. Ist bei jedem Set mit drin.</p>
         </details>
         <details class="faq">
           <summary>Was heißt Design Level 1 bis 4?</summary>
@@ -629,7 +629,7 @@
         </details>
         <details class="faq">
           <summary>Ich trage noch Nägel aus einem anderen Studio.</summary>
-          <p>Kein Problem: Ich nehme sie für 10&nbsp;€ ab, bevor dein neues Set entsteht. Wähle im <a href="#preise">Preisrechner</a> „Fremde Arbeit entfernen“.</p>
+          <p>Kein Ding, die mach ich dir für 10&nbsp;€ ab, bevor dein neues Set drauf kommt. Klick im <a href="#preise">Preisrechner</a> einfach „Fremde Arbeit entfernen“ an.</p>
         </details>
         <details class="faq">
           <summary>Kann ich nur ablösen lassen?</summary>
@@ -637,23 +637,23 @@
         </details>
         <details class="faq">
           <summary>Was kostet Auffüllen?</summary>
-          <p>Genauso viel wie ein neues Set: Länge plus Design-Level. Schreib in der DM einfach dazu, dass du auffüllen möchtest.</p>
+          <p>Genauso viel wie ein neues Set, also Länge plus Design-Level. Schreib in der DM einfach dazu, dass du auffüllen willst.</p>
         </details>
         <details class="faq">
           <summary>Kann ich ein Inspo-Bild schicken?</summary>
-          <p>Gern, schick es einfach mit deiner DM. Dann sehe ich gleich, welches Design-Level passt.</p>
+          <p>Na klar, schick es einfach mit in die DM. Dann seh ich gleich, welches Level passt.</p>
         </details>
         <details class="faq">
           <summary>Wo ist das Studio?</summary>
-          <p>In meinem Homestudio in Stuttgart. Die genaue Adresse bekommst du mit der Terminbestätigung.</p>
+          <p>Bei mir zu Hause in Stuttgart. Die genaue Adresse schick ich dir mit der Terminbestätigung.</p>
         </details>
         <details class="faq">
           <summary>Wann hast du Termine frei?</summary>
-          <p>Es gibt nur wenige freie Termine. Stammkundinnen werden bei der Vergabe bevorzugt; Neukundinnen kann ich deshalb nur begrenzt annehmen. Frag die aktuelle Verfügbarkeit per DM an. Sonntags und an Feiertagen gibt es keine Termine.</p>
+          <p>Ehrlich gesagt hab ich nur wenige Termine. Meine Stammkundinnen kommen zuerst, für Neue schau ich, was geht. Schreib mir einfach per DM. Sonntags und an Feiertagen mach ich keine Termine.</p>
         </details>
         <details class="faq">
           <summary>Wie bezahle ich?</summary>
-          <p>Bar nach der Behandlung. Bei Charms und 3D-Extras zeigt der Rechner einen Preis ab; den endgültigen Preis bestätige ich dir vor der Buchung anhand deines Designs.</p>
+          <p>Bar, nach dem Termin. Bei Charms und 3D zeigt der Rechner einen Ab-Preis, den genauen Preis sag ich dir vorher, wenn ich dein Design kenne.</p>
         </details>
       </div>
     </div>
@@ -680,9 +680,8 @@
           Lust auf dein nächstes Set?
         </h2>
         <p class="rv mt-5 max-w-[34rem] text-[1.12rem] text-chalk-dim leading-relaxed">
-          Es gibt nur wenige freie Termine. Stammkundinnen werden bevorzugt;
-          Neukundinnen kann ich nur begrenzt annehmen. Frag per Nachricht die aktuelle Verfügbarkeit an.
-          Die genaue Adresse bekommst du mit der Terminbestätigung.
+          Ich hab nur wenige Termine und meine Stammkundinnen gehen vor. Frag aber gern,
+          ich schau, was ich für dich machen kann. Die Adresse bekommst du mit der Bestätigung.
         </p>
 
         <!-- who you are actually writing to -->
@@ -741,7 +740,7 @@
   </div>
   <div class="sheet-body">
     <p class="rounded-xl bg-neon-pink/8 border border-neon-pink/25 px-4 py-3 text-[.86rem]">
-      <strong>Good to know!</strong> Damit dein Termin reibungslos verläuft und ich das beste Ergebnis für deine Nägel erzielen kann, lies dir diese Regeln bitte vor deiner Buchung durch 💕
+      <strong>Good to know!</strong> Lies dir das bitte kurz durch, bevor du buchst. Dann läuft alles entspannt 💕
     </p>
 
     <h3>1. Termine</h3>
