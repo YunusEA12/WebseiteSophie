@@ -16,6 +16,7 @@ Die Schriften werden unverändert genutzt, die geschützten Namen also nicht ber
 | Pinyon Script | © 2022 The PinyonScript Project Authors | `fonts/pinyon-script-*.woff2` |
 | Playfair Display | © 2017 The Playfair Display Project Authors (Reserved Font Name „Playfair Display“) | `fonts/playfair-*.woff2` |
 | Space Grotesk | © 2020 The Space Grotesk Project Authors | `fonts/space-grotesk-*.woff2` |
+| Instrument Serif | © 2022 The Instrument Serif Project Authors | `fonts/instrument-serif-*.woff2` |
 
 Die Dateien sind die unveränderten Teilmengen (latin, latin-ext), wie Google Fonts
 sie ausliefert.

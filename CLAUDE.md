@@ -70,3 +70,4 @@
 - Gutschein am Handy kompakt mit kleiner Vorschau. Alle Beträge und Anfragefunktionen bleiben erhalten.
 - Verfügbarkeit anfragen, keine Wunschtage versprechen. Wenige Termine, Stammkundinnen bevorzugt, Neukundinnen nach Kapazität.
 - Texte in Sophies Ton (Wunsch 2. Dezember 2026): locker, Ich-Form, kurze Sätze, wie in ihren DMs; keine glatten Werbefloskeln. Rechtstexte (AGB-Dialog ab Punkt 1, Impressum, Datenschutz, Widerruf) bleiben förmlich.
+- Schriften (Dezember 2026): Überschriften Instrument Serif (OFL, fonts/), Schriftzug Pinyon Script, Knöpfe/Preise Space Grotesk, Text Inter. Nur Schriften mit SIL Open Font License, immer selbst gehostet, nie von Google Fonts laden.

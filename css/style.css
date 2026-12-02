@@ -4444,3 +4444,99 @@ html.from-site { --intro-base: 0s; }
   .intro-actions .btn-solid::after, #btn-calc-cta::after, #btn-contact-insta::after { display: none; }
   .js .service-list li, .js #arbeiten .tile { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* ==========================================================================
+   SCHRIFT MIT CHARAKTER (Dezember 2026)
+   Überschriften in Instrument Serif (SIL Open Font License, liegt in fonts/),
+   elegant wie in Mode- und Beauty-Magazinen. Knöpfe, Preise und Fließtext
+   bleiben Space Grotesk und Inter, damit Zahlen gut lesbar sind.
+   ========================================================================== */
+h2.t-display,
+.intro-title,
+.showcase-intro h2,
+h3.step-title,
+#kontakt h2 {
+  font-family: "Instrument Serif", "Playfair Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.01em !important;
+  line-height: 1.02 !important;
+}
+h2.t-display em, .intro-title em, #kontakt h2 em { font-style: italic; color: #E0B36D; }
+.intro-title { font-size: clamp(2.3rem, 4.4vw, 3.6rem) !important; }
+h2.t-display.text-\[clamp\(2rem\2c 6vw\2c 4\.4rem\)\],
+h2.t-display.text-\[clamp\(1\.9rem\2c 5vw\2c 4rem\)\] { font-size: clamp(2.6rem, 7.5vw, 5.2rem) !important; }
+h2.t-display.text-\[clamp\(1\.8rem\2c 4\.5vw\2c 3rem\)\] { font-size: clamp(2.4rem, 6vw, 3.8rem) !important; }
+.showcase-intro h2 { font-size: 2.2rem !important; }
+h3.step-title { font-size: 1.6rem !important; }
+#kontakt h2 { text-transform: none !important; font-size: clamp(2.8rem, 8vw, 5.4rem) !important; }
+@media (max-width: 639px) {
+  .intro-title { font-size: 2.45rem !important; }
+}
+
+/* ==========================================================================
+   AUFFÄLLIGERE BEWEGUNG
+   ========================================================================== */
+
+/* Glitzer um das Nagelbild: kleine Sterne funkeln nacheinander */
+.sparkles { position: absolute; inset: -14% -12%; pointer-events: none; z-index: 3; }
+.sparkles i {
+  position: absolute;
+  width: 18px; height: 18px;
+  background: radial-gradient(circle, #fff 0 18%, transparent 19%),
+              conic-gradient(from 45deg, transparent 0 20%, #F6D896 20% 30%, transparent 30% 45%, #F6D896 45% 55%, transparent 55% 70%, #F6D896 70% 80%, transparent 80% 95%, #F6D896 95%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  transform: scale(.2) rotate(0deg);
+  animation: twinkle 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(246, 216, 150, .9));
+}
+.sparkles i:nth-child(1) { left: 2%;  top: 18%; animation-delay: 1.9s; }
+.sparkles i:nth-child(2) { left: 88%; top: 62%; animation-delay: 2.5s; width: 14px; height: 14px; }
+.sparkles i:nth-child(3) { left: 10%; top: 86%; animation-delay: 3.1s; width: 22px; height: 22px; }
+.sparkles i:nth-child(4) { left: 62%; top: 2%;  animation-delay: 3.6s; width: 12px; height: 12px; }
+.sparkles i:nth-child(5) { left: 46%; top: 94%; animation-delay: 4.2s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  45%      { opacity: 1; transform: scale(1.15) rotate(70deg); }
+  60%      { opacity: .9; transform: scale(.9) rotate(95deg); }
+}
+
+/* Einstieg kräftiger: Schriftzug steigt groß auf, Titel und Bild folgen */
+@keyframes brandRise {
+  from { opacity: 0; transform: translate3d(0, 60px, 0) scale(.88); }
+  to   { opacity: 1; transform: none; }
+}
+.js .intro-brand { animation: brandRise 1.3s var(--ease-spring) both !important; animation-delay: calc(var(--intro-base, .85s) + .05s) !important; }
+@keyframes introInBig {
+  from { opacity: 0; transform: translate3d(0, 34px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.js .intro-title, .js .intro-text, .js .intro-actions, .js .intro-availability { animation-name: introInBig !important; animation-duration: 1.1s !important; }
+
+/* Abschnitts-Überschriften gleiten beim Scrollen groß herein */
+.js .js-rv:not(.is-in) h2.t-display:not([data-split]),
+.js .js-rv:not(.is-in) .t-script { opacity: 0; transform: translate3d(0, 46px, 0); }
+.js-rv.is-in h2.t-display:not([data-split]),
+.js-rv.is-in .t-script { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-spring); }
+.js-rv.is-in .t-script { transition-delay: .12s; }
+
+/* Level-Bilder: zoomen beim Erscheinen sanft auf ihre Größe */
+.js #arbeiten .js-rv:not(.is-in) .tile .media img { transform: scale(1.22); }
+#arbeiten .js-rv.is-in .tile .media img { transform: scale(1); transition: transform 1.6s var(--ease-out); }
+#arbeiten .js-rv.is-in .tile:hover .media img { transform: scale(1.07); transition-duration: .9s; }
+
+/* Gutschein-Karte schwebt leicht */
+@keyframes giftFloat {
+  0%, 100% { transform: rotate(-2.5deg) scale(.96) translate3d(0, 0, 0); }
+  50%      { transform: rotate(-1deg) scale(.96) translate3d(0, -10px, 0); }
+}
+.gift-pic { animation: giftFloat 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkles { display: none; }
+  .js .intro-brand { animation: none !important; opacity: 1 !important; }
+  .js .js-rv:not(.is-in) h2.t-display, .js .js-rv:not(.is-in) .t-script { opacity: 1 !important; transform: none !important; }
+  .js #arbeiten .js-rv:not(.is-in) .tile .media img { transform: none !important; }
+  .gift-pic { animation: none; }
+}
