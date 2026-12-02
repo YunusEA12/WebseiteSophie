@@ -4282,3 +4282,14 @@ main:focus { outline: none; }
   #gutschein .gift-body > a { font-size: .85rem; padding: .8rem .5rem; }
   #gutschein .gift-note { font-size: .75rem; line-height: 1.5; }
 }
+
+/* slideshow caption on phones: the dots beside it left too little room,
+   "Medium • Level 4" broke before the 4 */
+@media (max-width: 639px) {
+  .hero-cap p { white-space: nowrap; }
+  .hero-cap p.t-editorial { letter-spacing: .12em; }
+  /* caption on its own line, dots and pause underneath */
+  #heroShow div:has(> .hero-dots) { flex-direction: column; align-items: stretch; gap: .7rem; }
+  #heroShow div:has(> .hero-dots) > .relative { width: 100%; }
+  #heroShow .hero-dots { align-self: flex-start; }
+}
