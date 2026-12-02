@@ -4645,3 +4645,25 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
 @media (max-width: 639px) {
   h2.t-display.intro-title em { display: block; white-space: nowrap; }
 }
+
+/* Weihnachts-Hinweis subtiler: kleine Textzeile statt Knopf, ohne Wackeln */
+.season-chip {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  gap: .35rem;
+  margin-bottom: .7rem;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: .78rem;
+  font-weight: 500;
+  color: #C4B3A3;
+  animation: introIn .9s var(--ease-out) both;
+  animation-delay: calc(var(--intro-base, .85s) - .1s);
+}
+.season-chip span:last-child { color: #E0B36D; transition: transform .3s var(--ease-spring); }
+@media (hover: hover) {
+  .season-chip:hover { color: #F7F2EA; }
+  .season-chip:hover span:last-child { transform: translate3d(3px, 0, 0); }
+}
