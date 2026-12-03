@@ -310,9 +310,9 @@
         flower.classList.add('bloomed');
         setTimeout(function () {
           loader.classList.add('done');
-        }, reduce ? 60 : 300);
+        }, reduce ? 60 : 480);
       }
-    }, reduce ? 18 : 45);
+    }, reduce ? 18 : 75);
   }
 
   /* ==========================================================================
