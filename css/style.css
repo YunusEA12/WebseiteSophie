@@ -4645,7 +4645,12 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
   h2.t-display.intro-title { font-size: clamp(2.5rem, 11vw, 3rem) !important; }
 }
 @media (max-width: 639px) {
-  h2.t-display.intro-title em { display: block; white-space: nowrap; }
+  h2.t-display.intro-title em {
+    display: block;
+    white-space: nowrap;
+    /* Platz für den linken Schwung des z innerhalb der goldenen Textfläche. */
+    padding-left: .14em;
+  }
 }
 
 /* Weihnachts-Hinweis subtiler: kleine Textzeile statt Knopf, ohne Wackeln */
