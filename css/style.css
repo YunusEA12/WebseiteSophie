@@ -4137,6 +4137,23 @@ main > section:first-of-type.atmos::before {
 
 /* Design Level: a way to the examples, also on phones where the lines
    under each level are hidden */
+.design-level-guide {
+  margin-top: .75rem;
+  font-size: .85rem;
+}
+.design-level-guide summary {
+  padding: .5rem 0;
+  cursor: pointer;
+  color: #E0B36D;
+}
+.design-level-guide ul {
+  display: grid;
+  gap: .45rem;
+  margin-top: .25rem;
+  color: #C4B3A3;
+}
+.design-level-guide strong { color: #F7F2EA; }
+
 .lvl-link {
   margin-left: .5em;
   font-family: Inter, system-ui, sans-serif;
