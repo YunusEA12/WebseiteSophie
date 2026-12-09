@@ -1893,6 +1893,17 @@ main > section:first-of-type {
 }
 
 #pricebar .amount span { color: #E8447F; font-size: 1.05rem; }
+#pricebar .pricebar-request {
+  min-width: 0;
+  padding: .8rem 1rem;
+  font-size: 1rem;
+  text-align: center;
+}
+#pricebar .pricebar-request .btn-sub {
+  font-size: .8rem;
+  font-weight: 600;
+  opacity: 1;
+}
 
 
 /* Im Kontaktbereich braucht die Slideshow keinen eigenen Abschnittsrahmen

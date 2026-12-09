@@ -1963,8 +1963,8 @@
       '<div class="inner">' +
         '<div><div class="lbl">Dein Preis</div><div class="amount" aria-live="polite" aria-atomic="true"><b id="pb-total"></b> <span>&euro;</span></div></div>' +
         '<a href="' + DM + '" target="_blank" rel="noopener noreferrer" data-send="set" ' +
-        'class="btn btn-solid px-5 py-2.5 text-[.85rem] flex-col !gap-0.5"><span id="pb-cta">Set anfragen</span>' +
-        '<span class="btn-sub">Nachricht wird kopiert</span></a>' +
+        'class="btn btn-solid pricebar-request flex-col"><span id="pb-cta">Set anfragen</span>' +
+        '<span class="btn-sub">Nachricht auf Instagram einfügen</span></a>' +
       '</div>';
     document.body.appendChild(bar);
 
