@@ -1090,12 +1090,12 @@
     if (!totalEl || !ctaEl) return;
 
     // the line under the price says what kind of price it is: charms and 3D
-    // make it an "ab" price, and the 2 to 4 hours are for a set, not for a
+    // make it an "ab" price, and the 2 to 5 hours are for a set, not for a
     // soak off alone
     var NOTES = {
-      set:  'Endpreis · Barzahlung · ca. 2 bis 4 Std.',
-      open: 'Preis ab · Charms und 3D bestätigt Sophie nach deinem Design · Barzahlung · ca. 2 bis 4 Std.',
-      solo: 'Endpreis · Barzahlung'
+      set:  'Nur Barzahlung & Dauer: 2 bis 5 Std.',
+      open: 'Preis ab · Charms und 3D bestätigt Sophie nach deinem Design · Nur Barzahlung & Dauer: 2 bis 5 Std.',
+      solo: 'Nur Barzahlung'
     };
 
     var touched = false;

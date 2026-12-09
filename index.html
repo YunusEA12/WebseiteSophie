@@ -199,7 +199,6 @@
     <nav class="hidden lg:flex items-center gap-8 text-[#C4B3A3]" aria-label="Hauptnavigation">
       <a href="#leistungen" class="navlink text-[.84rem] hover:text-white transition-colors">Leistungen</a>
       <a href="#preise"     class="navlink text-[.84rem] hover:text-white transition-colors">Preisrechner</a>
-      <a href="#arbeiten"   class="navlink text-[.84rem] hover:text-white transition-colors">Arbeiten</a>
       <a href="#policy"     class="navlink text-[.84rem] hover:text-white transition-colors">Regeln</a>
       <a href="#gutschein"  class="navlink text-[.84rem] hover:text-white transition-colors">Gutschein</a>
       <a href="#kontakt"    class="navlink text-[.84rem] hover:text-white transition-colors">Kontakt</a>
@@ -239,7 +238,6 @@
     <nav class="flex flex-col items-center gap-0.5 w-full my-1.5" aria-label="Menü">
       <a href="#leistungen" class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Leistungen</a>
       <a href="#preise"     class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Preisrechner</a>
-      <a href="#arbeiten"   class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Arbeiten</a>
       <a href="#policy"     class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Meine Regeln</a>
       <a href="#gutschein"  class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Gutschein</a>
       <a href="#faq"        class="menu-link t-display text-[1.12rem] tracking-[-.01em] text-[#F7F2EA] hover:text-neon-pink transition-colors py-1.5 w-full">Häufige Fragen</a>
@@ -365,6 +363,12 @@
   <div class="showcase-bloom absolute z-30 -top-10 right-3 sm:-top-14 sm:right-8 lg:-top-16 lg:right-16 w-24 sm:w-32 lg:w-40 aspect-square pointer-events-none drop-shadow-[0_18px_34px_rgba(0,0,0,0.55)]">
             <img src="brand_assets/hibiscus_pink.webp" alt="" aria-hidden="true" class="w-full h-full object-contain flower-bloom">
           </div>
+    <div class="mt-4 text-center">
+      <a href="https://www.instagram.com/gerberxnails/" target="_blank" rel="noopener noreferrer"
+         data-mag class="btn btn-line px-5 sm:px-8 py-3 sm:py-3.5 text-[.84rem] sm:text-[.92rem] max-w-full inline-flex text-center">
+        <span>Alle Sets auf Instagram entdecken (@gerberxnails) &nearr;&#xFE0E;</span>
+      </a>
+    </div>
 </section>
 
 <!-- ============ PREISRECHNER ============ -->
@@ -391,7 +395,7 @@
 
         <!-- Design Level -->
         <fieldset class="rounded-[18px] border border-chalk/12 bg-surf-1 p-5">
-          <legend class="t-display text-[.72rem] uppercase tracking-[.18em] text-chalk-mute px-1">Design Level <a href="#arbeiten" class="lvl-link">Beispiele ansehen</a></legend>
+          <legend class="t-display text-[.72rem] uppercase tracking-[.18em] text-chalk-mute px-1">Design Level</legend>
           <div class="mt-3 flex flex-col gap-2" role="radiogroup" aria-label="Design Level">
             <button type="button" class="opt" role="radio" aria-checked="true"  data-lvl="10">
               <span>Level 1<span class="block opt-sub">Sehr einfaches Design, z.&nbsp;B. einfarbig</span></span><span class="t-display">+10&thinsp;&euro;</span></button>
@@ -443,7 +447,7 @@
           <span id="total" class="t-display text-[clamp(3.4rem,9vw,5.2rem)] leading-none text-chalk whitespace-nowrap">50</span>
           <span class="t-display text-[1.6rem] text-sand-bronze">&euro;</span>
         </div>
-        <p class="calc-note mt-5 text-[.85rem] text-chalk-mute leading-relaxed">Endpreis &middot; Barzahlung &middot; ca. 2 bis 4&nbsp;Std.</p>
+        <p class="calc-note mt-5 text-[.85rem] text-chalk-mute leading-relaxed">Nur Barzahlung &amp; Dauer: 2 bis 5&nbsp;Std.</p>
 
         <a href="https://ig.me/m/gerberxnails" target="_blank" rel="noopener noreferrer" data-send="set"
            id="btn-calc-cta" data-mag class="btn btn-solid w-full mt-6 px-6 py-3.5 text-[.95rem] flex-col !gap-0.5">
@@ -455,43 +459,7 @@
   </div>
 </section>
 
-<!-- ============ ARBEITEN ============ -->
-<section id="arbeiten" class="leo-tex leo-soft relative px-5 sm:px-8 py-[clamp(4rem,10vw,8rem)] scroll-mt-20">
-  <div class="mx-auto max-w-[88rem]">
-    <div class="js-rv flex flex-wrap items-end justify-between gap-6 mb-9">
-      <div>
-        <h2 class="t-display text-[clamp(2rem,6vw,4.4rem)] tracking-[-.04em]">Arbeiten <span class="t-script text-[0.85em] text-sand-gold ml-2 font-normal lowercase">&bull; Portfolio</span></h2>
-        <p class="mt-2 text-[1.08rem] text-chalk-dim">So sehen die vier Design-Level bei mir aus.</p>
-      </div>
-    </div>
 
-    <div class="js-rv rv grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-      <button type="button" class="tile" data-view data-par="-20">
-        <span class="media block aspect-[4/5] rounded-[34px] sm:rounded-[38px] overflow-hidden shadow-[0_12px_28px_rgba(70,45,20,0.1)] border border-sand-gold/25"><img src="brand_assets/sets/classic-red-sm.webp" srcset="brand_assets/sets/classic-red-sm.webp 640w, brand_assets/sets/classic-red.webp 1200w" sizes="(min-width: 1024px) 22vw, 50vw" data-full="brand_assets/sets/classic-red.webp" alt="Mandelförmige Nägel in glänzendem Rot, einfarbig" loading="lazy" decoding="async" width="800" height="1000" class="w-full h-full object-cover">
-          <span class="media-cap"><span class="block t-display text-[1rem]">Level 1 · +10 €</span><span class="block text-[.75rem] text-white/80">Classic Red · einfarbig</span></span></span>
-      </button>
-      <button type="button" class="tile" data-view data-par="14">
-        <span class="media block aspect-[4/5] rounded-[34px] sm:rounded-[38px] overflow-hidden shadow-[0_12px_28px_rgba(70,45,20,0.1)] border border-sand-gold/25"><img src="brand_assets/sets/pearl-french-sm.webp" srcset="brand_assets/sets/pearl-french-sm.webp 640w, brand_assets/sets/pearl-french.webp 1200w" sizes="(min-width: 1024px) 22vw, 50vw" data-full="brand_assets/sets/pearl-french.webp" alt="Klassische weiße French Nails mit Perlglanz in eckiger Form" loading="lazy" decoding="async" width="800" height="1000" class="w-full h-full object-cover">
-          <span class="media-cap"><span class="block t-display text-[1rem]">Level 2 · +20 €</span><span class="block text-[.75rem] text-white/80">Pearl French · Medium</span></span></span>
-      </button>
-      <button type="button" class="tile" data-view data-par="-14">
-        <span class="media block aspect-[4/5] rounded-[34px] sm:rounded-[38px] overflow-hidden shadow-[0_12px_28px_rgba(70,45,20,0.1)] border border-sand-gold/25"><img src="brand_assets/sets/aqua-shells-sm.webp" srcset="brand_assets/sets/aqua-shells-sm.webp 640w, brand_assets/sets/aqua-shells.webp 1200w" sizes="(min-width: 1024px) 22vw, 50vw" data-full="brand_assets/sets/aqua-shells.webp" alt="Mandelnägel in Aqua mit 3D-Muscheln, Blüten und Goldperlen" loading="lazy" decoding="async" width="800" height="1000" class="w-full h-full object-cover">
-          <span class="media-cap"><span class="block t-display text-[1rem]">Level 3 · +30 €</span><span class="block text-[.75rem] text-white/80">Aqua Shells · Medium</span></span></span>
-      </button>
-      <button type="button" class="tile" data-view data-par="18">
-        <span class="media block aspect-[4/5] rounded-[34px] sm:rounded-[38px] overflow-hidden shadow-[0_12px_28px_rgba(70,45,20,0.1)] border border-sand-gold/25"><img src="brand_assets/sets/butterfly-sage-sm.webp" srcset="brand_assets/sets/butterfly-sage-sm.webp 640w, brand_assets/sets/butterfly-sage.webp 1200w" sizes="(min-width: 1024px) 22vw, 50vw" data-full="brand_assets/sets/butterfly-sage.webp" alt="Lange eckige Nägel in Salbeigrün mit handgemalten Schmetterlingsflügeln, 3D-Blüten und Silberdetails" loading="lazy" decoding="async" width="800" height="1000" class="w-full h-full object-cover">
-          <span class="media-cap"><span class="block t-display text-[1rem]">Level 4 · +40 €</span><span class="block text-[.75rem] text-white/80">Butterfly &amp; Sage · Lang</span></span></span>
-      </button>
-    </div>
-
-    <div class="mt-10 text-center">
-      <a href="https://www.instagram.com/gerberxnails/" target="_blank" rel="noopener noreferrer"
-         data-mag class="btn btn-line px-5 sm:px-8 py-3 sm:py-3.5 text-[.84rem] sm:text-[.92rem] max-w-full inline-flex text-center">
-        <span>Alle Sets auf Instagram entdecken (@gerberxnails) &nearr;&#xFE0E;</span>
-      </a>
-    </div>
-  </div>
-</section>
 
 <!-- ============ ABLAUF ============ -->
 <!-- Ablauf einer Terminanfrage, vorbehaltlich freier Kapazitäten -->
@@ -520,7 +488,7 @@
       <li class="rv step">
         <span class="step-n" aria-hidden="true">4</span>
         <h3 class="step-title t-display">Zurücklehnen</h3>
-        <p class="step-text">2 bis 4&nbsp;Stunden nur für dich, russische Maniküre inklusive. Bezahlt wird bar.</p>
+        <p class="step-text">2 bis 5&nbsp;Stunden nur für dich, russische Maniküre inklusive. Bezahlt wird bar.</p>
       </li>
     </ol>
     <div class="js-rv rv steps-cta">
@@ -625,7 +593,7 @@
         </details>
         <details class="faq">
           <summary>Was heißt Design Level 1 bis 4?</summary>
-          <p>Level&nbsp;1 ist einfarbig, Level&nbsp;4 sehr aufwendig, zum Beispiel handgemalt mit 3D-Elementen. Unter <a href="#arbeiten">Arbeiten</a> siehst du zu jedem Level ein Beispiel.</p>
+          <p>Level&nbsp;1 ist einfarbig, Level&nbsp;4 sehr aufwendig, zum Beispiel handgemalt mit 3D-Elementen.</p>
         </details>
         <details class="faq">
           <summary>Ich trage noch Nägel aus einem anderen Studio.</summary>
@@ -791,7 +759,7 @@
 
     <h3>10. Behandlungsdauer</h3>
     <p>
-      Bitte plane für deinen Termin ausreichend Zeit ein: Je nach Länge, Design und Aufwand dauert eine Behandlung etwa <strong>2 bis 4 Stunden</strong>. Ich arbeite bewusst sorgfältig und nehme mir die nötige Zeit für ein sauberes, hochwertiges Ergebnis.
+      Bitte plane für deinen Termin ausreichend Zeit ein: Je nach Länge, Design und Aufwand dauert eine Behandlung etwa <strong>2 bis 5 Stunden</strong>. Ich arbeite bewusst sorgfältig und nehme mir die nötige Zeit für ein sauberes, hochwertiges Ergebnis.
     </p>
 
     <h3 id="widerruf">11. Widerrufsrecht</h3>
@@ -856,7 +824,6 @@
     <nav class="flex flex-wrap justify-center gap-x-7 gap-y-2" aria-label="Fußzeile">
       <a href="#leistungen" class="navlink">Leistungen</a>
       <a href="#preise"     class="navlink">Preisrechner</a>
-      <a href="#arbeiten"   class="navlink">Arbeiten</a>
       <a href="#policy"     class="navlink">Regeln</a>
       <a href="#gutschein"  class="navlink">Gutschein</a>
       <a href="#faq"        class="navlink">FAQ</a>
@@ -875,6 +842,6 @@
 </footer>
 
 
-<script src="js/main.js?v=463b95b6" defer></script>
+<script src="js/main.js?v=985a661c" defer></script>
 </body>
 </html>

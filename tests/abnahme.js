@@ -1,5 +1,5 @@
 // Abnahmetest: Preisrechner (alle 16 Kombinationen, Extras, Soak Off, Nachrichten),
-// Tastatur (Gutschein, Fragen, AGB, Galerie, Menü, Sprung-Link) und Slideshow.
+// Tastatur (Gutschein, Fragen, AGB, Menü, Sprung-Link) und Slideshow.
 // Braucht Playwright und den lokalen Server: erst `node serve.mjs`, dann
 // `node tests/abnahme.js` (in der Cloud: NODE_PATH=$(npm root -g) node tests/abnahme.js).
 const { chromium } = require('playwright');
@@ -42,7 +42,7 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
       const m = await msg();
       ok(m.includes(`Länge: ${lens[len]} · ${len} €`) && m.includes(`Level ${lvl / 10} · ${lvl} €`) && m.includes(`Preis laut Rechner: ${want} €`),
          `Nachricht für ${len}+${lvl} stimmt nicht: ${m.replace(/\n/g, ' | ')}`);
-      ok((await note()).startsWith('Endpreis') && (await note()).includes('2 bis 4'), `Hinweis bei festem Preis falsch (${len}+${lvl})`);
+      ok((await note()).replace(/\s/g, ' ') === 'Nur Barzahlung & Dauer: 2 bis 5 Std.', `Hinweis bei festem Preis falsch (${len}+${lvl})`);
       combos++;
     }
   }
@@ -70,12 +70,12 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
   await plus3d.click(); await plus3d.click(); await settle();
   ok(await total() === 'ab 65', '3D 3 Stück: ab 65, angezeigt ' + await total());
   await page.click('[data-extra="5"]'); await settle();
-  ok(await total() === '50' && (await note()).startsWith('Endpreis'), 'Nach Abwahl wieder 50 € und Endpreis');
+  ok(await total() === '50' && (await note()).startsWith('Nur Barzahlung'), 'Nach Abwahl wieder 50 € und regulärer Hinweis');
 
   // 3. Nur Soak Off
   await page.click('[data-solo]'); await settle();
   ok(await total() === '20', 'Soak Off 20, angezeigt ' + await total());
-  ok(await note() === 'Endpreis · Barzahlung', 'Soak-Off-Hinweis ohne Dauer: ' + await note());
+  ok(await note() === 'Nur Barzahlung', 'Soak-Off-Hinweis ohne Dauer: ' + await note());
   ok(await page.evaluate(() => document.querySelector('[data-len="45"]').disabled), 'Längen bei Soak Off gesperrt');
   ok((await msg()).includes('Soak Off'), 'Nachricht für Soak Off');
   await page.click('[data-solo]'); await settle();
@@ -103,14 +103,6 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
   await page.keyboard.press('Escape'); await settle();
   ok(await page.evaluate(() => !document.getElementById('dlg-policy').open && document.activeElement.matches('[data-open="dlg-policy"]')), 'AGB: Escape schließt, Fokus zurück auf den Knopf');
 
-  // 7. Galerie: öffnen, Pfeile, Escape, Fokus zurück
-  await page.focus('#arbeiten .tile');
-  await page.keyboard.press('Enter'); await page.waitForTimeout(500);
-  ok(await page.evaluate(() => document.getElementById('lightbox').classList.contains('on') && document.activeElement.id === 'lbClose'), 'Galerie öffnet, Fokus auf Schließen');
-  await page.keyboard.press('ArrowRight'); await settle();
-  await page.keyboard.press('Escape'); await settle();
-  ok(await page.evaluate(() => !document.getElementById('lightbox').classList.contains('on') && document.activeElement.matches('#arbeiten .tile')), 'Galerie: Escape schließt, Fokus zurück aufs Bild');
-
   // 8. Sprung-Link: erster Tab-Stopp, springt in den Inhalt
   const fresh = await ctx.newPage();
   await fresh.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
@@ -124,7 +116,7 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
   await fresh.close();
 
   // 9. Slideshow: nur das aktive Bild für Screenreader, Pause-Knopf
-  ok(await page.locator('#arbeiten [data-view]').count() === 4, 'Portfolio enthält genau die vier Design-Level');
+  ok(await page.locator('#showcase a').filter({ hasText: 'Alle Sets auf Instagram' }).isVisible(), 'Instagram-Link unter der Slideshow ist sichtbar');
   const arrowsWork = await page.evaluate(() => {
     const active = () => Number(document.querySelector('.hero-dot[aria-current="true"]').getAttribute('data-go'));
     const before = active();
