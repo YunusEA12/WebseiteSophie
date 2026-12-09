@@ -4666,10 +4666,16 @@ h2.t-display.intro-title {
 }
 h2.t-display.intro-title em { font-style: normal; display: inline; padding-right: .05em; }
 @media (max-width: 639px) {
-  h2.t-display.intro-title { font-size: clamp(2.5rem, 11vw, 3rem) !important; }
-}
-@media (max-width: 639px) {
-  h2.t-display.intro-title em { display: block; white-space: nowrap; }
+  h2.t-display.intro-title {
+    font-size: clamp(2.5rem, 11vw, 3rem) !important;
+    line-height: 1.25 !important;
+  }
+  h2.t-display.intro-title em {
+    display: block;
+    white-space: nowrap;
+    /* Pinyon Script zeichnet den Schwung des z links über den Zeichenrand. */
+    padding-inline-start: .32em;
+  }
 }
 
 /* Weihnachts-Hinweis subtiler: kleine Textzeile statt Knopf, ohne Wackeln */
