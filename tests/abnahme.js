@@ -123,7 +123,7 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
     document.querySelector('.showcase-next').click();
     const next = active();
     document.querySelector('.showcase-prev').click();
-    return next === (before + 1) % 6 && active() === before;
+    return next === (before + 1) % 10 && active() === before;
   });
   ok(arrowsWork, 'Slideshow-Pfeile wechseln vor und zurück, auch über das letzte Bild hinaus');
   const aria = await page.evaluate(() => {
@@ -131,7 +131,7 @@ function ok(cond, msg) { if (cond) passes++; else { fails++; console.log('  FEHL
     return { hidden: s.filter(x => x.getAttribute('aria-hidden') === 'true').length, shown: s.filter(x => x.getAttribute('aria-hidden') === 'false').length,
              current: document.querySelectorAll('.hero-dot[aria-current="true"]').length };
   });
-  ok(aria.shown === 1 && aria.hidden === 5 && aria.current === 1, 'Slideshow: ein Bild sichtbar für Screenreader ' + JSON.stringify(aria));
+  ok(aria.shown === 1 && aria.hidden === 9 && aria.current === 1, 'Slideshow: ein Bild sichtbar für Screenreader ' + JSON.stringify(aria));
   await page.evaluate(() => document.querySelector('.hero-pause').click());
   ok(await page.evaluate(() => document.querySelector('.hero-pause').getAttribute('aria-label') === 'Diashow fortsetzen'), 'Pause-Knopf schaltet um');
   await page.evaluate(() => document.querySelector('.hero-pause').click());

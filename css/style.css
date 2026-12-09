@@ -1552,6 +1552,17 @@ main > section:first-of-type {
   border-radius: inherit;
 }
 
+#showcase .hero-slide:nth-of-type(5) {
+  transform: scale(1.07);
+  transform-origin: 50% 68%;
+}
+
+#showcase .hero-dots {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem !important;
+}
+
 #showcase .hero-cap {
   left: 0;
   bottom: 0;
