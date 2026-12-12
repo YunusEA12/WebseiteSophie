@@ -73,7 +73,7 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=55eb63d9">
 <link rel="stylesheet" href="css/tailwind-base.css?v=2ad88993">
-<link rel="stylesheet" href="css/style.css?v=eded1f2d">
+<link rel="stylesheet" href="css/style.css?v=5c683910">
 <link rel="stylesheet" href="css/tailwind-utils.css?v=35bec283">
 </head>
 <body class="antialiased">
@@ -729,18 +729,16 @@
 
 <!-- ============ STUDIO POLICY DIALOG ============ -->
 <dialog id="dlg-instagram" class="sheet instagram-handoff" aria-labelledby="t-instagram">
-  <h2 id="t-instagram">Weiter in der Instagram-App</h2>
+  <h2 id="t-instagram">Deine Instagram-Anfrage</h2>
   <p role="status"></p>
-  <ol>
-    <li>Schließe die Website mit dem X oben im Instagram-Browser.</li>
-    <li>Öffne in der App den Chat mit <strong>@gerberxnails</strong>.</li>
-    <li>Füge die Nachricht ein und tippe auf „Senden“.</li>
-  </ol>
-  <label for="instagram-draft">Deine Nachricht</label>
-  <textarea id="instagram-draft" rows="5" readonly></textarea>
-  <form method="dialog">
+  <p>Tippe oben auf <strong>×</strong>, geh in den Chat mit <strong>@gerberxnails</strong> und füge deine Nachricht ein.</p>
+  <div data-instagram-fallback hidden>
+    <label for="instagram-draft">Deine Nachricht</label>
+    <textarea id="instagram-draft" rows="5" readonly></textarea>
     <button class="btn btn-solid" type="button" data-instagram-copy>Nachricht kopieren</button>
-    <button class="btn btn-line" autofocus>Zurück zur Website</button>
+  </div>
+  <form method="dialog">
+    <button class="btn btn-line" autofocus>Schließen</button>
   </form>
 </dialog>
 <dialog id="dlg-policy" class="sheet" aria-labelledby="t-policy">
@@ -884,6 +882,6 @@
 </footer>
 
 
-<script src="js/main.js?v=995ca25f" defer></script>
+<script src="js/main.js?v=cf574c9f" defer></script>
 </body>
 </html>
