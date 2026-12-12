@@ -2006,11 +2006,16 @@
         '<span class="btn-sub">Nachricht auf Instagram einfügen</span></a>' +
       '</div>';
     document.body.appendChild(bar);
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(function () {
-        document.body.style.setProperty('--pricebar-height', bar.offsetHeight + 'px');
-      }).observe(bar);
+    function measurePricebar() {
+      document.body.style.setProperty('--pricebar-height', bar.offsetHeight + 'px');
     }
+
+    measurePricebar();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(measurePricebar).observe(bar);
+    }
+    window.addEventListener('resize', measurePricebar, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', measurePricebar, { passive: true });
 
     var pbTotal = bar.querySelector('#pb-total');
     var pre = document.getElementById('total-pre');
@@ -2026,7 +2031,11 @@
     sync();
     new MutationObserver(sync).observe(total.parentNode, { childList: true, characterData: true, subtree: true, attributes: true });
 
-    function show(on) { bar.classList.toggle('on', on); }
+    function show(on) {
+      if (on) measurePricebar();
+      document.body.classList.toggle('pricebar-visible', on);
+      bar.classList.toggle('on', on);
+    }
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {

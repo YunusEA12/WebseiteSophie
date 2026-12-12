@@ -2430,7 +2430,7 @@ main > section:first-of-type.atmos::before {
 
 /* while the price bar is up, the line sits just above it */
 @media (max-width: 1023px) {
-  body:has(#pricebar.on) #hint { bottom: calc(var(--pricebar-height, 5.6rem) + .75rem); }
+  body.pricebar-visible #hint { bottom: calc(var(--pricebar-height, 7rem) + 1rem); }
 }
 
 #hint b {
@@ -2731,7 +2731,7 @@ main > section:first-of-type.atmos::before {
 #msg-peek.is-live.show { pointer-events: auto; cursor: pointer; }
 
 @media (max-width: 1023px) {
-  body:has(#pricebar.on) #msg-peek { bottom: calc(var(--pricebar-height, 5.6rem) + 3.65rem); }
+  body.pricebar-visible #msg-peek { bottom: calc(var(--pricebar-height, 7rem) + 3.9rem); }
 }
 
 .peek-card {
