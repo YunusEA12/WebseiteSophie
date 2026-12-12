@@ -4165,6 +4165,29 @@ main > section:first-of-type.atmos::before {
 }
 .design-level-guide strong { color: #F7F2EA; }
 
+.instagram-handoff {
+  max-width: min(28rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  color: #F7F2EA;
+  background: #211914;
+  border: 1px solid #806848;
+  border-radius: 1rem;
+}
+.instagram-handoff::backdrop { background: rgb(0 0 0 / 70%); }
+.instagram-handoff h2 { font-size: 1.25rem; }
+.instagram-handoff p, .instagram-handoff label { margin-top: .75rem; }
+.instagram-handoff label { display: block; }
+.instagram-handoff textarea {
+  width: 100%;
+  margin: .35rem 0 1rem;
+  padding: .65rem;
+  background: #15110e;
+  color: inherit;
+  border: 1px solid #806848;
+  border-radius: .5rem;
+}
+.instagram-handoff button { padding: .6rem 1rem; }
+
 .lvl-link {
   margin-left: .5em;
   font-family: Inter, system-ui, sans-serif;

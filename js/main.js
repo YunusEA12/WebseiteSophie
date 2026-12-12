@@ -1420,6 +1420,8 @@
     // followed by the tap itself. A jump made later by script (after a
     // countdown) is treated like a typed address and lands in Safari.
     var ua = navigator.userAgent;
+    var inInstagram = /Instagram/i.test(ua);
+    var instagramDialog = document.getElementById('dlg-instagram');
     var direct = !fine || /iPhone|iPad|iPod|Android/i.test(ua) ||
                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -1434,6 +1436,20 @@
       if (menu && menu.classList.contains('open')) {
         var close = document.getElementById('menu-close-btn');
         if (close) close.click();
+      }
+      if (inInstagram && instagramDialog && typeof instagramDialog.showModal === 'function') {
+        if (e) e.preventDefault();
+        var message = instagramDialog.querySelector('textarea');
+        var status = instagramDialog.querySelector('[role="status"]');
+        message.value = txt;
+        status.textContent = 'Nachricht wird kopiert …';
+        if (!instagramDialog.open) instagramDialog.showModal();
+        copyNow(txt, function (ok) {
+          status.textContent = ok
+            ? 'Nachricht kopiert.'
+            : 'Automatisches Kopieren hat nicht geklappt. Halte den Text gedrückt und tippe auf „Kopieren“.';
+        });
+        return;
       }
       if (direct && el.tagName === 'A') {
         el.removeAttribute('target');
