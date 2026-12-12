@@ -1421,26 +1421,6 @@
     // countdown) is treated like a typed address and lands in Safari.
     var ua = navigator.userAgent;
     var inInstagram = /Instagram/i.test(ua);
-    var instagramDialog = document.getElementById('dlg-instagram');
-    var instagramDraft = instagramDialog && instagramDialog.querySelector('textarea');
-    var instagramStatus = instagramDialog && instagramDialog.querySelector('[role="status"]');
-    var instagramCopy = instagramDialog && instagramDialog.querySelector('[data-instagram-copy]');
-    var instagramFallback = instagramDialog && instagramDialog.querySelector('[data-instagram-fallback]');
-
-    function copyInstagramDraft() {
-      var text = instagramDraft.value;
-      instagramStatus.textContent = 'Nachricht wird kopiert …';
-      copyNow(text, function (ok) {
-        if (instagramDraft.value !== text) return;
-        if (ok && instagramCopy === document.activeElement) instagramDialog.querySelector('form button').focus();
-        instagramFallback.hidden = ok;
-        instagramStatus.textContent = ok
-          ? 'Nachricht kopiert.'
-          : 'Kopieren hat nicht geklappt. Versuche es erneut oder kopiere den Text von Hand.';
-      });
-    }
-
-    if (instagramCopy) instagramCopy.addEventListener('click', copyInstagramDraft);
     var direct = !fine || /iPhone|iPad|iPod|Android/i.test(ua) ||
                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -1456,12 +1436,9 @@
         var close = document.getElementById('menu-close-btn');
         if (close) close.click();
       }
-      if (inInstagram && instagramCopy && instagramFallback && typeof instagramDialog.showModal === 'function') {
+      if (inInstagram && Hint.instagram) {
         if (e) e.preventDefault();
-        instagramDraft.value = txt;
-        instagramFallback.hidden = true;
-        if (!instagramDialog.open) instagramDialog.showModal();
-        copyInstagramDraft();
+        copyNow(txt, function (ok) { Hint.instagram(ok, txt); });
         return;
       }
       if (direct && el.tagName === 'A') {
@@ -1560,6 +1537,12 @@
       copied:  { href: DM, out: true,
                  l: ['Nachricht kopiert', ': In Instagram ins Textfeld tippen, einfügen & senden'],
                  s: ['Kopiert', ': In Instagram einfügen & senden'] },
+      instagramCopied: { href: '#hint',
+                 l: ['Nachricht kopiert', 'Zurück zu Instagram, bei @gerberxnails einfügen'],
+                 s: ['Nachricht kopiert', 'Zurück zu Instagram, bei @gerberxnails einfügen'] },
+      instagramRetry: { href: '#hint',
+                 l: ['Erneut kopieren', ' · Hier tippen'],
+                 s: ['Erneut kopieren', ' · Hier tippen'] },
       failed:  { href: DM, out: true,
                  l: ['Instagram öffnet sich', ': Schreib Sophie dort einfach direkt'],
                  s: ['Instagram öffnet sich', ': Schreib direkt'] }
@@ -1644,6 +1627,8 @@
       else { el.removeAttribute('target'); el.removeAttribute('rel'); }
       el.classList.toggle('is-done', key === 'copied' || key === 'wait' || key === 'tap');
       el.classList.toggle('is-tap', key === 'tap');
+      el.classList.toggle('is-instagram', key === 'instagramCopied' || key === 'instagramRetry');
+      el.classList.toggle('is-done', key === 'instagramCopied' || key === 'copied' || key === 'wait' || key === 'tap');
       // in the calculator the line is a fold for the message above it
       var fold = key === 'preise' || key === 'preiseOpen';
       el.classList.toggle('is-fold', fold);
@@ -1763,6 +1748,26 @@
       }, step);
     };
 
+    Hint.instagram = function (ok, txt) {
+      clearTimeout(flashT);
+      clearTimeout(swapT);
+      hidePeek();
+      flashing = true;
+      el.classList.remove('away', 'swap', 'is-counting');
+      lastTxt = txt;
+      lastOk = ok;
+      cur = ok ? 'instagramCopied' : 'instagramRetry';
+      render(cur);
+      if (!ok) {
+        showPeek();
+        if (peek) peek.setAttribute('aria-hidden', 'false');
+      }
+      if (live) live.textContent = ok
+        ? 'Nachricht kopiert. Zurück zu Instagram und im Chat mit @gerberxnails einfügen.'
+        : 'Kopieren hat nicht geklappt. Tippe auf Erneut kopieren oder kopiere den Text aus der Vorschau.';
+      if (ok) settle(20000);
+    };
+
     // phone: the tap already went to Instagram - back here, the line says
     // the message is waiting on the clipboard
     Hint.sent = function (ok, txt) {
@@ -1804,6 +1809,11 @@
     }
 
     el.addEventListener('click', function (e) {
+      if (cur === 'instagramCopied' || cur === 'instagramRetry') {
+        e.preventDefault();
+        if (cur === 'instagramRetry') copyNow(lastTxt, function (ok) { Hint.instagram(ok, lastTxt); });
+        return;
+      }
       if (cdT) stopCount(false);
       else if (cur === 'tap') { hidePeek(); set('copied'); settle(9000); }
       else if (cur === 'preise' || cur === 'preiseOpen') toggleLive(e);
@@ -1996,6 +2006,11 @@
         '<span class="btn-sub">Nachricht auf Instagram einfügen</span></a>' +
       '</div>';
     document.body.appendChild(bar);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        document.body.style.setProperty('--pricebar-height', bar.offsetHeight + 'px');
+      }).observe(bar);
+    }
 
     var pbTotal = bar.querySelector('#pb-total');
     var pre = document.getElementById('total-pre');

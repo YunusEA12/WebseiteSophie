@@ -2430,7 +2430,7 @@ main > section:first-of-type.atmos::before {
 
 /* while the price bar is up, the line sits just above it */
 @media (max-width: 1023px) {
-  body:has(#pricebar.on) #hint { bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
+  body:has(#pricebar.on) #hint { bottom: calc(var(--pricebar-height, 5.6rem) + .75rem); }
 }
 
 #hint b {
@@ -2731,7 +2731,7 @@ main > section:first-of-type.atmos::before {
 #msg-peek.is-live.show { pointer-events: auto; cursor: pointer; }
 
 @media (max-width: 1023px) {
-  body:has(#pricebar.on) #msg-peek { bottom: calc(5.6rem + 2.9rem + env(safe-area-inset-bottom)); }
+  body:has(#pricebar.on) #msg-peek { bottom: calc(var(--pricebar-height, 5.6rem) + 3.65rem); }
 }
 
 .peek-card {
@@ -4165,29 +4165,6 @@ main > section:first-of-type.atmos::before {
 }
 .design-level-guide strong { color: #F7F2EA; }
 
-.instagram-handoff {
-  max-width: min(28rem, calc(100% - 2rem));
-  padding: 1.25rem;
-  color: #F7F2EA;
-  background: #211914;
-  border: 1px solid #806848;
-  border-radius: 1rem;
-}
-.instagram-handoff::backdrop { background: rgb(0 0 0 / 70%); }
-.instagram-handoff h2 { font-size: 1.25rem; }
-.instagram-handoff p, .instagram-handoff label { margin-top: .75rem; }
-.instagram-handoff form { margin-top: .9rem; }
-.instagram-handoff label { display: block; }
-.instagram-handoff textarea {
-  width: 100%;
-  margin: .35rem 0 1rem;
-  padding: .65rem;
-  background: #15110e;
-  color: inherit;
-  border: 1px solid #806848;
-  border-radius: .5rem;
-}
-.instagram-handoff button { padding: .6rem 1rem; }
 
 .lvl-link {
   margin-left: .5em;
@@ -4811,3 +4788,15 @@ h2.t-display.intro-title em { font-style: normal; display: inline; padding-right
   .season-bubble-link, .season-bubble-ico { animation: none; }
 }
 
+
+#hint.is-instagram .hint-text { white-space: normal; line-height: 1.35; }
+#hint.is-done.is-instagram .hint-text b { display: block; }
+#hint.is-instagram .hint-go { display: none; }
+#msg-peek.is-fail.show { pointer-events: auto; }
+#msg-peek.is-fail .peek-bubble {
+  user-select: text;
+  white-space: pre-wrap;
+  overflow: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
