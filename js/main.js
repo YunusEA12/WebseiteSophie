@@ -1422,6 +1422,22 @@
     var ua = navigator.userAgent;
     var inInstagram = /Instagram/i.test(ua);
     var instagramDialog = document.getElementById('dlg-instagram');
+    var instagramDraft = instagramDialog && instagramDialog.querySelector('textarea');
+    var instagramStatus = instagramDialog && instagramDialog.querySelector('[role="status"]');
+    var instagramCopy = instagramDialog && instagramDialog.querySelector('[data-instagram-copy]');
+
+    function copyInstagramDraft() {
+      var text = instagramDraft.value;
+      instagramStatus.textContent = 'Nachricht wird kopiert …';
+      copyNow(text, function (ok) {
+        if (instagramDraft.value !== text) return;
+        instagramStatus.textContent = ok
+          ? 'Nachricht kopiert. Du kannst jetzt zurück zu Instagram.'
+          : 'Kopieren hat nicht geklappt. Tippe auf „Nachricht kopieren“ oder markiere den Text und kopiere ihn von Hand.';
+      });
+    }
+
+    if (instagramCopy) instagramCopy.addEventListener('click', copyInstagramDraft);
     var direct = !fine || /iPhone|iPad|iPod|Android/i.test(ua) ||
                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -1437,18 +1453,11 @@
         var close = document.getElementById('menu-close-btn');
         if (close) close.click();
       }
-      if (inInstagram && instagramDialog && typeof instagramDialog.showModal === 'function') {
+      if (inInstagram && instagramCopy && typeof instagramDialog.showModal === 'function') {
         if (e) e.preventDefault();
-        var message = instagramDialog.querySelector('textarea');
-        var status = instagramDialog.querySelector('[role="status"]');
-        message.value = txt;
-        status.textContent = 'Nachricht wird kopiert …';
+        instagramDraft.value = txt;
         if (!instagramDialog.open) instagramDialog.showModal();
-        copyNow(txt, function (ok) {
-          status.textContent = ok
-            ? 'Nachricht kopiert.'
-            : 'Automatisches Kopieren hat nicht geklappt. Halte den Text gedrückt und tippe auf „Kopieren“.';
-        });
+        copyInstagramDraft();
         return;
       }
       if (direct && el.tagName === 'A') {

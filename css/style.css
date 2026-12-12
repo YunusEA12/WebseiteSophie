@@ -4176,6 +4176,9 @@ main > section:first-of-type.atmos::before {
 .instagram-handoff::backdrop { background: rgb(0 0 0 / 70%); }
 .instagram-handoff h2 { font-size: 1.25rem; }
 .instagram-handoff p, .instagram-handoff label { margin-top: .75rem; }
+.instagram-handoff ol { margin: .75rem 0 0 1.25rem; list-style: decimal; }
+.instagram-handoff li + li { margin-top: .35rem; }
+.instagram-handoff form { display: flex; flex-wrap: wrap; gap: .5rem; }
 .instagram-handoff label { display: block; }
 .instagram-handoff textarea {
   width: 100%;
